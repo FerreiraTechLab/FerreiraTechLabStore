@@ -8,6 +8,7 @@ function ProjectDetails() {
   const { appId } = useParams();
   const [appData, setAppData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [currentScreenshot, setCurrentScreenshot] = useState(0);
 
   useEffect(() => {
@@ -29,6 +30,7 @@ function ProjectDetails() {
         setLoading(false);
       } catch (error) {
         console.error('Erro ao buscar detalhes:', error);
+        setError(true);
         setLoading(false);
       }
     };
@@ -57,6 +59,15 @@ function ProjectDetails() {
       <div className="project-details-loading">
         <div className="project-details-spinner"></div>
         <p style={{ color: '#5f6368', fontSize: '1.1rem' }}>Carregando aplicativo...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container text-center py-5 my-5" role="alert">
+        <h2 style={{ color: '#202124', fontWeight: '500' }}>Não foi possível carregar o aplicativo</h2>
+        <p style={{ color: '#5f6368' }}>Verifique sua conexão e recarregue a página.</p>
       </div>
     );
   }

@@ -67,7 +67,7 @@ npm run preview
 
 ### Configuração
 
-As credenciais do Firebase estão em `src/services/firebaseConfig.js`
+Copie `react-app/.env.example` para `react-app/.env` e preencha as chaves do Firebase. O arquivo `src/services/firebaseConfig.js` lê esses valores.
 
 ### Estrutura do Firestore
 
@@ -131,7 +131,7 @@ Verifique se a pasta `public/assets/` contém as imagens
 
 ### Firebase não conecta
 
-Verifique as credenciais em `src/services/firebaseConfig.js`
+Verifique as credenciais em `react-app/.env`
 
 ## Licença
 

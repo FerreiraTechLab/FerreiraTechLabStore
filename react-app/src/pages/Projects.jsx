@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocsFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import { Link } from 'react-router-dom';
 import '../Projects.css';
@@ -7,6 +7,7 @@ import '../Projects.css';
 function Projects() {
   const [categories, setCategories] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   // Função para corrigir palavras específicas
   const corrigirTexto = (texto) => {
@@ -32,7 +33,8 @@ function Projects() {
   useEffect(() => {
     const fetchApps = async () => {
       try {
-        const appsSnapshot = await getDocs(collection(db, 'apps'));
+        // getDocs() devolve uma lista vazia quando está offline; esta versão lança erro
+        const appsSnapshot = await getDocsFromServer(collection(db, 'apps'));
         const categoriesData = {};
 
         appsSnapshot.forEach((doc) => {
@@ -58,6 +60,7 @@ function Projects() {
         setLoading(false);
       } catch (error) {
         console.error('Erro ao buscar apps:', error);
+        setError(true);
         setLoading(false);
       }
     };
@@ -88,6 +91,17 @@ function Projects() {
           </div>
         </div>
       </section>
+
+      {/* Falha ao consultar o Firestore */}
+      {error && (
+        <div className="projects-empty" role="alert">
+          <div className="projects-empty-icon">
+            <i className="fas fa-exclamation-triangle"></i>
+          </div>
+          <h3>Não foi possível carregar todos os projetos</h3>
+          <p>Verifique sua conexão e recarregue a página.</p>
+        </div>
+      )}
 
       {/* Projects Categories */}
       {Object.keys(categories).length > 0 &&
@@ -160,13 +174,13 @@ function Projects() {
                   rápida e segura entre diferentes dispositivos e sistemas operacionais.
                 </p>
                 <div className="project-card-footer">
-                  <a 
-                    href="/projeto-sharexpress.html" 
+                  <Link
+                    to="/sharexpress"
                     className="modern-btn modern-btn-primary"
                   >
                     <i className="fas fa-rocket"></i>
                     Ver Detalhes
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -212,7 +226,7 @@ function Projects() {
       </section>
 
       {/* Empty State (caso não tenha apps) */}
-      {Object.keys(categories).length === 0 && (
+      {!error && Object.keys(categories).length === 0 && (
         <div className="projects-empty">
           <div className="projects-empty-icon">
             <i className="fas fa-mobile-alt"></i>

@@ -3,6 +3,7 @@ firebase.json
 .firebase/ 
 .env
 firebaseConfig.js
+!react-app/src/services/firebaseConfig.js
 firebase-debug.log
 cors.json
 package-lock.json
@@ -13,4 +14,5 @@ node_modules/
 react-app/node_modules/
 react-app/dist/
 react-app/.env*
+!react-app/.env.example
 
