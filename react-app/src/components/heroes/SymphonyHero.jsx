@@ -38,8 +38,8 @@ function SymphonyHero({ onResults }) {
 
       <div className="ftl-wrap hero-sy-notes">
         <p>
-          Em simulação, cumpre <strong>78,7%</strong> dos prazos (SLA). A melhor heurística
-          cumpre <strong>70,8%</strong>. Cada decisão leva <strong>0,33 ms</strong>.
+          Em simulação, cumpre <strong>80,1%</strong> dos prazos (SLA). A melhor regra simples
+          cumpre <strong>68,7%</strong>, e o ótimo, que conhece o futuro, <strong>91,4%</strong>.
         </p>
         <button type="button" className="hero-button" onClick={onResults}>Ver resultados</button>
       </div>

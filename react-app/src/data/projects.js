@@ -8,7 +8,7 @@ export const research = [
     summary:
       'Decide onde executar cada aplicação entre dispositivos IoT, borda e nuvem, usando aprendizado por reforço para cumprir prazos.',
     facts: ['Mestrado · PGCOMP/UFBA', 'Em andamento'],
-    result: 'Cumpre 78,7% dos prazos em simulação, contra 70,8% da melhor heurística.',
+    result: 'Cumpre 80,1% dos prazos em simulação, contra 68,7% da melhor regra simples.',
     action: { label: 'Ver projeto', to: '/symphony' },
   },
   {

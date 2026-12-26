@@ -214,7 +214,7 @@ function MicroBotPy() {
 
             <h3>Hardware</h3>
             <ul>
-              <li><strong>Microcontrolador:</strong> ESP32 (qualquer variante)</li>
+              <li><strong>Microcontrolador:</strong> ESP32 WROOM-32</li>
               <li><strong>Cabo USB:</strong> Para conexão com o computador</li>
               <li><strong>Sensores (opcionais):</strong> Infravermelho, Ultrassônico, Cor, Luz</li>
               <li><strong>Motores DC:</strong> Para movimentação do robô</li>
@@ -310,6 +310,11 @@ function MicroBotPy() {
             </ol>
 
             <h3>Importando as Classes</h3>
+            <p>
+              Copie a pasta <code>classes</code> do{' '}
+              <a href="https://github.com/FerreiraTechLab/MicroBotPy" target="_blank" rel="noopener noreferrer">repositório</a>{' '}
+              para a raiz da placa. A ligação dos pinos está no README.
+            </p>
             <div className="microbotpy-code-block">
               <div className="microbotpy-code-header">
                 <span className="microbotpy-code-lang">Python</span>
@@ -393,13 +398,15 @@ meu_motor.pararMotores()`}</code></pre>
                 <span className="microbotpy-code-lang">Python</span>
                 <button 
                   className={`microbotpy-code-copy ${copiedId === 'infra' ? 'copied' : ''}`}
-                  onClick={() => handleCopy("meu_infra = Infra()\ndistancia = meu_infra.calculaDistancia()", 'infra')}
+                  onClick={() => handleCopy("from Pacotes import Infra\n\nmeu_infra = Infra()\ndistancia = meu_infra.calculaDistancia()  # em cm", 'infra')}
                 >
                   <i className={`fas ${copiedId === 'infra' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
               </div>
-              <pre><code>{`meu_infra = Infra()
-distancia = meu_infra.calculaDistancia()`}</code></pre>
+              <pre><code>{`from Pacotes import Infra
+
+meu_infra = Infra()
+distancia = meu_infra.calculaDistancia()  # em cm`}</code></pre>
             </div>
 
             <h3>Sensor Infravermelho Digital (InfraDig)</h3>
@@ -408,12 +415,14 @@ distancia = meu_infra.calculaDistancia()`}</code></pre>
                 <span className="microbotpy-code-lang">Python</span>
                 <button 
                   className={`microbotpy-code-copy ${copiedId === 'infradig' ? 'copied' : ''}`}
-                  onClick={() => handleCopy("meu_infra_dig = InfraDig()\nobjeto = meu_infra_dig.haObjeto()  # True se objeto < 30cm", 'infradig')}
+                  onClick={() => handleCopy("from Pacotes import InfraDig\n\nmeu_infra_dig = InfraDig()\nobjeto = meu_infra_dig.haObjeto()  # True se objeto < 30cm", 'infradig')}
                 >
                   <i className={`fas ${copiedId === 'infradig' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
               </div>
-              <pre><code>{`meu_infra_dig = InfraDig()
+              <pre><code>{`from Pacotes import InfraDig
+
+meu_infra_dig = InfraDig()
 objeto = meu_infra_dig.haObjeto()  # True se objeto < 30cm`}</code></pre>
             </div>
 
@@ -423,7 +432,7 @@ objeto = meu_infra_dig.haObjeto()  # True se objeto < 30cm`}</code></pre>
                 <span className="microbotpy-code-lang">Python</span>
                 <button 
                   className={`microbotpy-code-copy ${copiedId === 'ultra' ? 'copied' : ''}`}
-                  onClick={() => handleCopy("from Pacotes import Ultra\n\nultra = Ultra(tr=trigger_pin, echo=echo_pin)\nultra.iniciaSensor()\nprint(ultra.calculaDistaciaUltra())", 'ultra')}
+                  onClick={() => handleCopy("from Pacotes import Ultra\n\nultra = Ultra(tr=trigger_pin, echo=echo_pin)\nprint(ultra.calculaDistaciaUltra())  # em cm", 'ultra')}
                 >
                   <i className={`fas ${copiedId === 'ultra' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
@@ -431,8 +440,7 @@ objeto = meu_infra_dig.haObjeto()  # True se objeto < 30cm`}</code></pre>
               <pre><code>{`from Pacotes import Ultra
 
 ultra = Ultra(tr=trigger_pin, echo=echo_pin)
-ultra.iniciaSensor()
-print(ultra.calculaDistaciaUltra())`}</code></pre>
+print(ultra.calculaDistaciaUltra())  # em cm`}</code></pre>
             </div>
 
             <h3>Sensor de Cor (SensorCor)</h3>
@@ -441,12 +449,14 @@ print(ultra.calculaDistaciaUltra())`}</code></pre>
                 <span className="microbotpy-code-lang">Python</span>
                 <button 
                   className={`microbotpy-code-copy ${copiedId === 'cor' ? 'copied' : ''}`}
-                  onClick={() => handleCopy("meu_sensor_cor = SensorCor(s0, s1, s2, s3, out)\n\nvermelho = meu_sensor_cor.RetornaCorVermelha()\nazul = meu_sensor_cor.RetornaCorAzul()\nverde = meu_sensor_cor.RetornaCorVerde()\nbranco = meu_sensor_cor.RetornaCorBranco()", 'cor')}
+                  onClick={() => handleCopy("from Pacotes import SensorCor\n\nmeu_sensor_cor = SensorCor(s0, s1, s2, s3, out)\n\nvermelho = meu_sensor_cor.RetornaCorVermelha()\nazul = meu_sensor_cor.RetornaCorAzul()\nverde = meu_sensor_cor.RetornaCorVerde()\nbranco = meu_sensor_cor.RetornaCorBranco()", 'cor')}
                 >
                   <i className={`fas ${copiedId === 'cor' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
               </div>
-              <pre><code>{`meu_sensor_cor = SensorCor(s0, s1, s2, s3, out)
+              <pre><code>{`from Pacotes import SensorCor
+
+meu_sensor_cor = SensorCor(s0, s1, s2, s3, out)
 
 vermelho = meu_sensor_cor.RetornaCorVermelha()
 azul = meu_sensor_cor.RetornaCorAzul()
@@ -479,7 +489,7 @@ luz.desligarSensor1()`}</code></pre>
             <h2>Classe Pacotes (Fachada)</h2>
             <p>
               A classe <code>Pacotes</code> serve como um agregador ou "fachada" para as outras classes. 
-              Ela facilita o uso, permitindo criar uma única instância que inicializa todas as outras classes automaticamente.
+              Ela facilita o uso, permitindo criar uma única instância que inicializa os sensores. O sensor de cor e o ultrassônico precisam dos pinos.
             </p>
 
             <div className="microbotpy-alert microbotpy-alert-info">
@@ -501,12 +511,14 @@ luz.desligarSensor1()`}</code></pre>
                 <span className="microbotpy-code-lang">Python</span>
                 <button 
                   className={`microbotpy-code-copy ${copiedId === 'pacotes' ? 'copied' : ''}`}
-                  onClick={() => handleCopy("meu_pacote = Pacote()\n\n# Acessar sensores através da fachada\ndistancia = meu_pacote.infra.calculaDistancia()\nobjeto = meu_pacote.infra_dig.haObjeto()\nvermelho = meu_pacote.sensor_cor.RetornaCorVermelha()", 'pacotes')}
+                  onClick={() => handleCopy("from Pacotes import Pacote\n\nmeu_pacote = Pacote(pinosCor=(s0, s1, s2, s3, out))\n\n# Acessar sensores através da fachada\ndistancia = meu_pacote.infra.calculaDistancia()\nobjeto = meu_pacote.infra_dig.haObjeto()\nvermelho = meu_pacote.sensor_cor.RetornaCorVermelha()", 'pacotes')}
                 >
                   <i className={`fas ${copiedId === 'pacotes' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
               </div>
-              <pre><code>{`meu_pacote = Pacote()
+              <pre><code>{`from Pacotes import Pacote
+
+meu_pacote = Pacote(pinosCor=(s0, s1, s2, s3, out))
 
 # Acessar sensores através da fachada
 distancia = meu_pacote.infra.calculaDistancia()
@@ -520,12 +532,14 @@ vermelho = meu_pacote.sensor_cor.RetornaCorVermelha()`}</code></pre>
                 <span className="microbotpy-code-lang">Python</span>
                 <button 
                   className={`microbotpy-code-copy ${copiedId === 'rotina' ? 'copied' : ''}`}
-                  onClick={() => handleCopy("# Executa a rotina por 2 minutos\nPacotes.rotina(2)", 'rotina')}
+                  onClick={() => handleCopy("import Pacotes\n\n# Executa a rotina por 2 minutos\nPacotes.rotina(2)", 'rotina')}
                 >
                   <i className={`fas ${copiedId === 'rotina' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
               </div>
-              <pre><code>{`# Executa a rotina por 2 minutos
+              <pre><code>{`import Pacotes
+
+# Executa a rotina por 2 minutos
 Pacotes.rotina(2)`}</code></pre>
             </div>
 

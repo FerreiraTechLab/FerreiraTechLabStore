@@ -151,8 +151,9 @@ function Symphony() {
             <p>
               Em cenários de Edge-Cloud Continuum, o sistema deve decidir dinamicamente onde executar cada aplicação: 
               em dispositivos IoT com recursos limitados, em servidores de borda com baixa latência, ou na nuvem 
-              com alta capacidade computacional. O Symphony utiliza Deep Q-Networks (DQN) para aprender políticas 
-              de alocação através de aprendizado por reforço.
+              com alta capacidade computacional. A política atual, a SYRA-G, enxerga a rede como um grafo e dá uma
+              nota a cada nó candidato. Ela aprende primeiro imitando a solução ótima e depois por reforço,
+              com PPO (Proximal Policy Optimization).
             </p>
           </section>
 
@@ -187,7 +188,7 @@ function Symphony() {
                   <i className="fas fa-robot"></i>
                 </div>
                 <h4>Aprendizado com tutor</h4>
-                <p>No início do treino, o agente imita a solução ótima; depois aprende só pela recompensa</p>
+                <p>A SYRA-G começa imitando a solução ótima; depois o PPO a refina pela recompensa, sem se afastar demais do que ela aprendeu</p>
               </div>
 
               <div className="feature-item">
@@ -195,7 +196,7 @@ function Symphony() {
                   <i className="fas fa-stopwatch"></i>
                 </div>
                 <h4>Decisão rápida</h4>
-                <p>Cada decisão leva 0,33 ms em média</p>
+                <p>Cada decisão leva cerca de 2,5 ms em média</p>
               </div>
 
               <div className="feature-item">
@@ -267,7 +268,7 @@ cd symphony-web
             <h2>Instalação Detalhada</h2>
 
             <h3>Apenas Training (Desenvolvimento de Modelos)</h3>
-            <p>Para treinar novos modelos de IA sem interface web:</p>
+            <p>Para treinar a SYRA-G sem a interface web, em três etapas:</p>
             <div className="code-block">
               <div className="code-header">
                 <span className="code-lang">Bash</span>
@@ -277,7 +278,22 @@ cd The-Symphony-Project
 ./setup.sh --training
 source symphony-venv/bin/activate
 cd symphony-training
-python src/train/sv3/train_sv3_pure_rl.py`}</code></pre>
+mkdir -p runs
+
+# 1. Gera as demonstrações com a solução ótima (demorado)
+python scripts/make_continuum_demos.py --tau 0.5 --n 300 --workers 3 \\
+  --out runs/demos.json
+
+# 2. Treina a rede para imitar as demonstrações
+python scripts/bc_diagnostic.py --demos runs/demos.json --slack-features \\
+  --class-weight BURST_ANALYTICS:serve=4 --rollout \\
+  --out runs/bc.json --save runs/syra_g_bc.pth
+
+# 3. Refina com PPO, já descontando o tempo de decisão
+python scripts/ppo_from_bc.py --demos runs/demos.json \\
+  --init runs/syra_g_bc.pth --bc-diag runs/bc.json \\
+  --lambda-episodes 8 --terminal-penalty 2 --mono-slack only \\
+  --charge-ms 2.47 --out runs/ppo.json --save runs/syra_g.pth`}</code></pre>
             </div>
 
             <h3>Apenas Web Interface</h3>
@@ -312,7 +328,7 @@ cd symphony-web
 │                                                              │
 │  ┌────────────┐    ┌──────────────┐    ┌────────────────┐  │
 │  │  TRAINING  │───▶│   MODELS     │───▶│   WEB APP      │  │
-│  │  (Python)  │    │   (.pt)      │    │ (React/FastAPI)│  │
+│  │  (Python)  │    │   (.pth)     │    │ (React/FastAPI)│  │
 │  └────────────┘    └──────────────┘    └────────────────┘  │
 │       │                    │                     │           │
 │   PyTorch            Checkpoints            Real-time       │
@@ -354,14 +370,14 @@ cd symphony-web
             <div className="feature-grid">
               <div className="feature-item">
                 <h4>Training Engine</h4>
-                <p>PyTorch 2.6+</p>
-                <p>Treina agentes DQN/RL</p>
+                <p>PyTorch + PyTorch Geometric</p>
+                <p>Treina a SYRA-G por imitação e PPO</p>
               </div>
 
               <div className="feature-item">
                 <h4>Environment</h4>
-                <p>Gymnasium</p>
-                <p>Simula Edge-Cloud Continuum</p>
+                <p>Simulador próprio em Python</p>
+                <p>Simula borda, névoa e nuvem, com banda limitada</p>
               </div>
 
               <div className="feature-item">
@@ -384,8 +400,10 @@ cd symphony-web
             <p>O Symphony opera em um ciclo contínuo de treinamento, avaliação e inferência:</p>
 
             <ol>
-              <li><strong>Simulação:</strong> EdgeSimPy gera cenários sintéticos de alocação</li>
-              <li><strong>Treinamento:</strong> DQN aprende uma política de alocação por tentativa e erro</li>
+              <li><strong>Simulação:</strong> O simulador sorteia a rede e as chegadas de cada episódio</li>
+              <li><strong>Demonstrações:</strong> Um otimizador, que conhece o episódio inteiro, resolve 300 episódios</li>
+              <li><strong>Imitação:</strong> A SYRA-G aprende a reproduzir essas decisões sem ver o futuro</li>
+              <li><strong>Reforço:</strong> O PPO refina a política, já descontando do prazo o tempo de decisão</li>
               <li><strong>Checkpoint:</strong> Modelos treinados são salvos em checkpoints</li>
               <li><strong>Inferência:</strong> Backend FastAPI carrega modelos para uso em tempo real</li>
               <li><strong>Visualização:</strong> Frontend React exibe decisões e métricas interativamente</li>
@@ -395,19 +413,26 @@ cd symphony-web
           {/* Metodologia */}
           <section id="methodology" className="doc-section">
             <h2>Abordagem Técnica</h2>
-            <p>O Symphony combina inteligência adaptativa com heurísticas práticas:</p>
+            <p>
+              A SYRA-G é a segunda geração da política do Symphony. A primeira, a SYRA, usava uma Dueling DQN
+              com uma saída fixa para cada nó. A nova avalia todos os nós com a mesma função, por isso
+              funciona em redes de 8 a 20 nós sem novo treinamento.
+            </p>
 
-            <h3>Heurísticas de Referência</h3>
+            <h3>Como a SYRA-G decide</h3>
             <ul>
-              <li><strong>Least Loaded:</strong> Escolhe o nó viável com menor carga</li>
-              <li><strong>First Fit / Best Fit:</strong> Algoritmos determinísticos</li>
+              <li><strong>Rede em grafo (GATv2):</strong> Lê os nós e os enlaces, com CPU, memória, latência e banda</li>
+              <li><strong>Atributos de caminho:</strong> Informam se cada nó cumpre o prazo e se há recursos e banda até ele. São o que mais pesa na qualidade</li>
+              <li><strong>Nota por candidato:</strong> Compara os nós e também a opção de recusar a aplicação</li>
+              <li><strong>Meta por classe:</strong> Busca atender ao menos metade das aplicações de cada classe. É um alvo, ainda não cumprido em todos os episódios</li>
             </ul>
 
-            <h3>Aprendizado por Reforço</h3>
+            <h3>Políticas de comparação</h3>
             <ul>
-              <li><strong>DQN (Deep Q-Networks):</strong> Adequado para decisões rápidas em estados discretos</li>
-              <li><strong>PPO (Proximal Policy Optimization):</strong> Robusto em ambientes contínuos</li>
-              <li><strong>GCN e GAT:</strong> Redes neurais em grafos, na segunda geração do projeto</li>
+              <li><strong>Nearest Node:</strong> Escolhe o nó mais próximo com CPU e memória livres</li>
+              <li><strong>Regra de folga:</strong> Só considera nós que cumprem o prazo e têm banda no caminho</li>
+              <li><strong>MPC:</strong> Planeja os próximos passos, mas leva cerca de 0,8 s por decisão, mais que os prazos</li>
+              <li><strong>Ótimo offline:</strong> Conhece o episódio inteiro e serve como teto</li>
             </ul>
           </section>
 
@@ -460,11 +485,12 @@ cd symphony-web
                 <i className="fas fa-trophy"></i>
               </div>
               <div className="info-card-content">
-                <h3>SYRA, a política de decisão do Symphony</h3>
+                <h3>SYRA-G, a segunda geração da política de decisão</h3>
                 <ul>
-                  <li><strong>78,7% dos prazos (SLA) cumpridos</strong>, contra 70,8% da melhor heurística, na média de quatro topologias</li>
-                  <li><strong>41% da distância até o ótimo</strong> recuperada em relação à melhor regra fixa</li>
-                  <li><strong>0,33 ms por decisão</strong></li>
+                  <li><strong>80,1% dos prazos (SLA) cumpridos</strong>, já descontado o tempo de decisão</li>
+                  <li><strong>68,7%</strong> com a melhor regra simples que atende todas as classes de aplicação</li>
+                  <li><strong>91,4%</strong> no ótimo, que conhece o futuro</li>
+                  <li><strong>Cerca de 2,5 ms por decisão</strong>, em CPU</li>
                 </ul>
               </div>
             </div>

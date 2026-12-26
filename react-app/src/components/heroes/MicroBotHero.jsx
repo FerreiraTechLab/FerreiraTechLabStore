@@ -67,7 +67,7 @@ function MicroBotHero({ onQuickStart }) {
 
         <div className="hero-buttons">
           <button type="button" className="hero-button" onClick={onQuickStart}>Quick Start</button>
-          <a className="hero-button hero-button-quiet" href="https://github.com/wesleiferreira98/MicroBotPy" target="_blank" rel="noopener noreferrer">
+          <a className="hero-button hero-button-quiet" href="https://github.com/FerreiraTechLab/MicroBotPy" target="_blank" rel="noopener noreferrer">
             Ver no GitHub ↗
           </a>
           <a className="hero-button hero-button-quiet" href="https://microbotpy.web.app/" target="_blank" rel="noopener noreferrer">
