@@ -14,7 +14,7 @@ const List = ({ title, items }) =>
 
 // Página de um aplicativo. Só mostra os blocos que têm conteúdo.
 // facts: [rótulo, valor]; screenshots: { src, alt }.
-function AppPage({ name, logo, summary, downloadUrl, repoUrl, notice, screenshots = [], features, requirements, changelog, facts = [] }) {
+function AppPage({ name, logo, summary, downloadUrl, repoUrl, notice, screenshots = [], features, requirements, permissions, changelog, facts = [] }) {
   const knownFacts = facts.filter(([, value]) => value);
 
   return (
@@ -55,6 +55,7 @@ function AppPage({ name, logo, summary, downloadUrl, repoUrl, notice, screenshot
       <div className="ftl-section ftl-app-info">
         <List title="O que faz" items={features} />
         <List title="Requisitos" items={requirements} />
+        <List title="Permissões" items={permissions} />
         {knownFacts.length > 0 && (
           <section>
             <h2>Ficha técnica</h2>

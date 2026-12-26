@@ -4,6 +4,7 @@ import { doc, getDocFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
 import { linkSeguro } from '../data/linkSeguro';
+import { listarPermissoes } from '../data/permissoes';
 
 // O portal novo grava listas; os apps antigos têm tudo em um texto só.
 const split = (text, separator) =>
@@ -88,6 +89,7 @@ function ProjectDetails() {
       }))}
       features={split(app.funcionalidades, ITEM)}
       requirements={split(app.requisitos, /\n|,\s*(?=\p{Lu})/u)}
+      permissions={listarPermissoes(app.permissoes)}
       changelog={split(app.changelog, '\n')}
       facts={[
         ['Arquitetura', Array.isArray(app.arquiteturaSuportada) && app.arquiteturaSuportada.join(', ')],
