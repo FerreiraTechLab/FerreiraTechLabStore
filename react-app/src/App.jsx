@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
 import Symphony from './pages/Symphony';
 import Horus from './pages/Horus';
@@ -9,13 +10,15 @@ import ShareXpress from './pages/ShareXpress';
 import Projects from './pages/Projects';
 import ProjectDetails from './pages/ProjectDetails';
 import Contact from './pages/Contact';
-import Donates from './pages/Donates';
 import Rules from './pages/Rules';
+import NotFound from './pages/NotFound';
 import './App.css';
+import './theme.css';
 
 function App() {
   return (
     <Router>
+      <ScrollManager />
       <div className="app-container">
         <Header />
         <Routes>
@@ -27,8 +30,8 @@ function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/project/:appId" element={<ProjectDetails />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/donates" element={<Donates />} />
           <Route path="/rules" element={<Rules />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
       </div>

@@ -1,0 +1,618 @@
+/* Identidade do laboratório. As cores de cada projeto ficam no fim do arquivo. */
+:root {
+  color-scheme: light;
+  --ftl-paper: #fbfbf9;
+  --ftl-ink: #1d1b19;
+  --ftl-muted: #5d5853;
+  --ftl-line: #d5d1cb;
+  --ftl-orange: #f06c33;
+  --ftl-orange-dark: #b3410f; /* laranja com contraste suficiente para texto */
+  --ftl-mono: 'Ubuntu Mono', 'Courier New', monospace;
+  --ftl-sans: 'Ubuntu', system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--ftl-sans);
+  background: var(--ftl-paper);
+}
+
+.ftl-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.ftl-header a:focus-visible,
+.ftl-page a:focus-visible,
+.ftl-footer a:focus-visible {
+  outline: 3px solid var(--ftl-orange-dark);
+  outline-offset: 3px;
+}
+
+/* Páginas */
+.ftl-page {
+  color: var(--ftl-ink);
+  line-height: 1.55;
+}
+
+.ftl-page h1,
+.ftl-page h2,
+.ftl-page h3 {
+  margin: 0;
+  color: var(--ftl-ink);
+  font-family: var(--ftl-mono);
+  font-weight: 700;
+}
+
+.ftl-page p {
+  margin: 0;
+}
+
+.ftl-intro {
+  padding: 4rem 0 3.5rem;
+}
+
+.ftl-intro h1 {
+  max-width: 24em;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.ftl-intro p {
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+}
+
+.ftl-intro .ftl-byline {
+  color: var(--ftl-muted);
+  font-size: 1rem;
+}
+
+.ftl-byline a {
+  color: var(--ftl-orange-dark);
+  text-decoration: underline;
+}
+
+.ftl-section {
+  padding: 1.25rem 0 4.5rem;
+  border-top: 2px solid var(--ftl-ink);
+}
+
+.ftl-section h2 {
+  margin-bottom: 1.75rem;
+  font-size: 1.5rem;
+}
+
+.ftl-section .ftl-section-note {
+  margin: -1.25rem 0 1.75rem;
+  color: var(--ftl-muted);
+}
+
+/* Fichas */
+.ftl-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--ftl-line);
+  background: #fff;
+}
+
+.ftl-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.ftl-card h3 {
+  font-size: 1.6rem;
+}
+
+.ftl-card .ftl-result {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--project);
+}
+
+.ftl-facts {
+  margin: auto 0 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+  color: var(--ftl-muted);
+  font: 1rem/1.45 var(--ftl-mono);
+}
+
+.ftl-action {
+  color: var(--project, var(--ftl-orange-dark));
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ftl-action:hover {
+  color: var(--ftl-ink);
+}
+
+.ftl-art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--project);
+}
+
+.ftl-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pesquisa: Symphony ocupa a largura toda, os outros dois dividem a linha seguinte */
+.ftl-research {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.ftl-research .ftl-art {
+  height: 230px;
+}
+
+.ftl-card-symphony {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.ftl-research .ftl-art-symphony {
+  height: auto;
+  min-height: 300px;
+  padding: 1rem;
+}
+
+.ftl-art-horus img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Portáteis: sequência */
+.ftl-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ftl-steps li {
+  display: flex;
+  flex-direction: column;
+}
+
+.ftl-steps .ftl-card {
+  flex: 1;
+  height: auto;
+}
+
+.ftl-steps .ftl-art {
+  height: 170px;
+}
+
+.ftl-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  font: 700 1.1rem var(--ftl-mono);
+}
+
+.ftl-steps li:not(:last-child) .ftl-step::after {
+  content: '';
+  flex: 1;
+  height: 9px;
+  margin-right: -0.75rem;
+  background:
+    linear-gradient(var(--ftl-orange), var(--ftl-orange)) left center / calc(100% - 4px) 2px no-repeat,
+    conic-gradient(from 225deg at 100% 50%, var(--ftl-orange) 90deg, transparent 0) right / 5px 9px no-repeat;
+}
+
+.ftl-kpm-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ftl-kpm-art img {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 96px;
+  background: #07121f;
+  transform: translate(-50%, -50%);
+}
+
+/* Aplicativos: lista */
+.ftl-apps {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ftl-apps li {
+  border-bottom: 1px solid var(--ftl-line);
+}
+
+.ftl-apps li > * {
+  display: grid;
+  grid-template-columns: 44px minmax(9rem, 14rem) 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.9rem 0;
+  color: var(--ftl-ink);
+  font-weight: 400;
+}
+
+.ftl-apps a:hover .ftl-app-name {
+  text-decoration: underline;
+  text-decoration-color: var(--ftl-orange);
+  text-decoration-thickness: 3px;
+}
+
+.ftl-apps img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ftl-app-name {
+  font: 700 1.2rem var(--ftl-mono);
+}
+
+.ftl-app-state,
+.ftl-notice {
+  color: var(--ftl-muted);
+}
+
+.ftl-apps a .ftl-app-state {
+  color: var(--ftl-orange-dark);
+  font-weight: 700;
+}
+
+/* Botões */
+.ftl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ftl-button {
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--ftl-orange-dark);
+  background: var(--ftl-orange-dark);
+  color: #fff;
+  font-weight: 700;
+}
+
+.ftl-button-quiet {
+  background: transparent;
+  color: var(--ftl-orange-dark);
+}
+
+.ftl-button:hover {
+  border-color: var(--ftl-ink);
+  background: var(--ftl-ink);
+  color: #fff;
+}
+
+/* Sobre */
+.ftl-about,
+.ftl-app-intro {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: start;
+  gap: 3rem;
+}
+
+.ftl-about > img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.ftl-about > div,
+.ftl-app-intro > div {
+  max-width: 42rem;
+}
+
+.ftl-about p:not(.ftl-byline) a,
+.ftl-timeline a {
+  color: var(--ftl-orange-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ftl-skills {
+  display: grid;
+  gap: 0.35rem 1.25rem;
+  margin: 1.5rem 0 0;
+}
+
+.ftl-about .ftl-skills {
+  grid-template-columns: auto 1fr;
+}
+
+.ftl-skills dt {
+  color: var(--ftl-muted);
+  font: 1rem/1.55 var(--ftl-mono);
+}
+
+.ftl-skills dd {
+  margin: 0;
+}
+
+/* Trajetória */
+.ftl-timeline,
+.ftl-timeline ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ftl-timeline > li {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--ftl-line);
+}
+
+.ftl-timeline > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ftl-timeline h3 {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.ftl-timeline > li:first-child h3 {
+  color: var(--ftl-orange-dark);
+  font-size: 4.5rem;
+  line-height: 0.85;
+}
+
+.ftl-timeline > li > div {
+  max-width: 44rem;
+}
+
+.ftl-timeline.ftl-rules h3,
+.ftl-timeline.ftl-rules > li:first-child h3 {
+  color: var(--ftl-ink);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.ftl-rules > li > ul {
+  max-width: 44rem;
+}
+
+.ftl-section > p + p {
+  margin-top: 0.75rem;
+}
+
+.ftl-timeline ul {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ftl-timeline .ftl-year-summary {
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.ftl-dated {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+}
+
+.ftl-when {
+  color: var(--ftl-orange-dark);
+  font: 700 1.05rem/1.5 var(--ftl-mono);
+}
+
+/* Página de aplicativo */
+.ftl-app-intro {
+  grid-template-columns: 128px 1fr;
+  gap: 2rem;
+}
+
+.ftl-app-intro > img {
+  width: 128px;
+  height: 128px;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.ftl-app-intro h1 {
+  margin-top: 0.5rem;
+}
+
+.ftl-page .ftl-app-intro .ftl-byline {
+  margin-top: 0;
+}
+
+.ftl-screens {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.ftl-screens a {
+  flex: none;
+}
+
+.ftl-screens img {
+  display: block;
+  width: auto;
+  max-width: 80vw;
+  height: 440px;
+  border: 1px solid var(--ftl-line);
+  object-fit: contain;
+}
+
+.ftl-screens:focus-visible {
+  outline: 3px solid var(--ftl-orange-dark);
+  outline-offset: 3px;
+}
+
+.ftl-app-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.ftl-app-info:empty {
+  display: none;
+}
+
+.ftl-app-info h2 {
+  margin-bottom: 1rem;
+}
+
+.ftl-app-info ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.ftl-app-info li {
+  margin-bottom: 0.4rem;
+}
+
+.ftl-app-info li::marker {
+  color: var(--ftl-orange);
+}
+
+.ftl-app-info .ftl-skills {
+  margin-top: 0;
+}
+
+/* Rodapé */
+.ftl-footer {
+  padding: 1.75rem 0;
+  background: var(--ftl-ink);
+  color: #fff;
+}
+
+.ftl-footer .ftl-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.ftl-footer p {
+  margin: 0;
+}
+
+.ftl-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.ftl-footer a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ftl-footer a:hover {
+  color: #ffb08a;
+}
+
+.ftl-footer a:focus-visible {
+  outline-color: #ffb08a;
+}
+
+/* Cores dos projetos */
+.ftl-card-symphony { --project: #5b3f99; }
+.ftl-card-horus { --project: #0b5cad; }
+.ftl-card-microbotpy { --project: #087a55; }
+.ftl-card-portbench { --project: #4b2a85; }
+.ftl-card-kpm { --project: #08705a; }
+.ftl-card-romsplitter { --project: #1f2a5a; }
+
+.ftl-art-portbench { background: #211a37; }
+.ftl-art-kpm { background: #07121f; }
+.ftl-art-romsplitter { background: #f7c52b; }
+
+@media (max-width: 860px) {
+  .ftl-research,
+  .ftl-steps,
+  .ftl-card-symphony {
+    grid-template-columns: 1fr;
+  }
+
+  .ftl-research .ftl-art-symphony {
+    min-height: 0;
+  }
+
+  .ftl-steps li:not(:last-child) .ftl-step::after {
+    display: none;
+  }
+
+  .ftl-intro {
+    padding: 2.5rem 0;
+  }
+
+  .ftl-apps li > * {
+    grid-template-columns: 44px 1fr auto;
+    gap: 0.25rem 1rem;
+  }
+
+  .ftl-app-summary {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+
+  .ftl-about,
+  .ftl-timeline > li {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .ftl-about > img {
+    width: 180px;
+  }
+
+  .ftl-app-intro {
+    grid-template-columns: 72px 1fr;
+    gap: 1.25rem;
+  }
+
+  .ftl-app-intro > img {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+  }
+
+  .ftl-dated {
+    grid-template-columns: 4.6rem 1fr;
+    gap: 0.75rem;
+  }
+}

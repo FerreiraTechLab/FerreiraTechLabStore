@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HorusHero from '../components/heroes/HorusHero';
 import '../HorusDocs.css';
 
 function Horus() {
@@ -21,46 +22,7 @@ function Horus() {
 
   return (
     <div className="horus-docs">
-      {/* Hero Banner */}
-      <div className="horus-hero">
-        <div className="horus-hero-content">
-          <span className="horus-badge">TCC UESB - Ciência da Computação</span>
-          <h1 className="horus-title">Hórus-CDS</h1>
-          <p className="horus-subtitle">
-            Cyber Detection System para Smart Grids - Detecção de ataques DDoS em redes elétricas inteligentes usando TCN
-          </p>
-
-          <div className="horus-stats">
-            <div className="horus-stat-item">
-              <span className="horus-stat-number">TCN</span>
-              <span className="horus-stat-label">Neural Networks</span>
-            </div>
-            <div className="horus-stat-item">
-              <span className="horus-stat-number">95%+</span>
-              <span className="horus-stat-label">Precisão</span>
-            </div>
-            <div className="horus-stat-item">
-              <span className="horus-stat-number">Real-time</span>
-              <span className="horus-stat-label">Monitoramento</span>
-            </div>
-          </div>
-
-          <div className="horus-actions">
-            <a
-              href="https://github.com/wesleiferreira98/Horus-CDS"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="horus-btn-primary"
-            >
-              <i className="fab fa-github" style={{ marginRight: '8px' }}></i>
-              Ver no GitHub
-            </a>
-            <button onClick={() => scrollToSection('quickstart')} className="horus-btn-secondary">
-              Quick Start
-            </button>
-          </div>
-        </div>
-      </div>
+      <HorusHero onQuickStart={() => scrollToSection('quickstart')} />
 
       {/* Main Content */}
       <div className="horus-main">
@@ -188,8 +150,8 @@ function Horus() {
 
             <p>
               As Smart Grids representam o futuro da distribuição de energia elétrica, mas também introduzem novos 
-              vetores de ataque cibernético. O Hórus-CDS oferece uma camada de proteção inteligente, capaz de aprender 
-              e adaptar-se a novos padrões de ameaças através de machine learning.
+              vetores de ataque cibernético. O Hórus-CDS classifica as requisições da rede com modelos treinados 
+              e mostra o resultado em um painel.
             </p>
 
             <div style={{ textAlign: 'center', margin: '40px 0' }}>
@@ -205,8 +167,8 @@ function Horus() {
           <section id="objectives" className="horus-doc-section">
             <h2>Objetivos do Projeto</h2>
 
-            <h3>Selos de Qualidade</h3>
-            <p>O Hórus-CDS foi desenvolvido seguindo rigorosos padrões de qualidade acadêmica:</p>
+            <h3>Selos considerados</h3>
+            <p>O projeto foi organizado para atender a três selos de artefatos de pesquisa:</p>
 
             <div className="horus-feature-grid">
               <div className="horus-feature-item">
@@ -282,7 +244,7 @@ function Horus() {
 
               <div className="horus-feature-item">
                 <div className="horus-feature-icon">
-                  <i className="fas fa-docker"></i>
+                  <i className="fab fa-docker"></i>
                 </div>
                 <h4>Docker Ready</h4>
                 <p>Deployment simplificado com containers</p>
@@ -341,14 +303,14 @@ function Horus() {
                 <span className="horus-code-lang">Bash</span>
                 <button 
                   className={`horus-code-copy ${copiedId === 'quickstart' ? 'copied' : ''}`}
-                  onClick={() => handleCopy('git clone https://github.com/wesleiferreira98/Horus-CDS.git\ncd Horus-CDS\n./scripts/install.sh', 'quickstart')}
+                  onClick={() => handleCopy('git clone https://github.com/wesleiferreira98/Horus-CDS.git\ncd Horus-CDS\n./install.sh', 'quickstart')}
                 >
                   <i className={`fas ${copiedId === 'quickstart' ? 'fa-check' : 'fa-copy'}`}></i>
                 </button>
               </div>
               <pre><code>{`git clone https://github.com/wesleiferreira98/Horus-CDS.git
 cd Horus-CDS
-./scripts/install.sh`}</code></pre>
+./install.sh`}</code></pre>
             </div>
 
             <h3>Instalação Rápida (Windows)</h3>
@@ -486,19 +448,18 @@ docker-compose -f docker-compose-gpu.yml up -d
               </div>
             </div>
 
-            <h3>Outros Modelos Testados</h3>
-            <p>Além do TCN, foram avaliados outros modelos de machine learning para comparação:</p>
+            <h3>Versões do agente</h3>
+            <p>A API permite trocar o modelo em uso. São quatro versões:</p>
             <ul>
-              <li><strong>LSTM</strong> - Long Short-Term Memory networks</li>
-              <li><strong>Random Forest</strong> - Ensemble de árvores de decisão</li>
-              <li><strong>SVM</strong> - Support Vector Machines</li>
-              <li><strong>XGBoost</strong> - Gradient boosting otimizado</li>
+              <li><strong>V1:</strong> RNN</li>
+              <li><strong>V2:</strong> LSTM</li>
+              <li><strong>V3:</strong> GRU</li>
+              <li><strong>V4:</strong> TCN, usada por padrão</li>
             </ul>
 
             <p>
-              Os modelos foram comparados em termos de <strong>precisão</strong>, <strong>recall</strong>, 
-              <strong>F1-score</strong> e <strong>tempo de inferência</strong>, com TCN apresentando o melhor 
-              desempenho geral para detecção de DDoS.
+              A interface de treinamento também inclui Random Forest, KNN, ARIMA e MLP. O treinamento é avaliado 
+              com <strong>MSE</strong>, <strong>RMSE</strong> e <strong>R²</strong>.
             </p>
           </section>
 
@@ -517,32 +478,30 @@ docker-compose -f docker-compose-gpu.yml up -d
             </ul>
 
             <div className="horus-screenshots">
-              <img src="/assets/img/horus/1762094258794.png" alt="Interface Desktop - Tela Principal" />
-              <img src="/assets/img/horus/1729628644600.png" alt="Interface Desktop - Treinamento" />
-              <img src="/assets/img/horus/1729628665997.png" alt="Interface Desktop - Métricas" />
+              <img src="/assets/img/horus/1762094258794.png" alt="Tela de treinamento, com a escolha do modelo, o progresso e o console" />
+              <img src="/assets/img/horus/1729628644600.png" alt="Janela de carregamento do conjunto de dados" />
+              <img src="/assets/img/horus/1729629159083.png" alt="Gráfico gerado após o treinamento" />
             </div>
 
             <h3>2. Dashboard Web (Monitoring)</h3>
             <p>Interface web responsiva para monitoramento em tempo real:</p>
             <ul>
-              <li>Visualização de logs de acesso</li>
-              <li>Detecção de ataques em tempo real</li>
-              <li>Gráficos e métricas de segurança</li>
-              <li>Alertas de incidentes</li>
-              <li>Histórico de eventos</li>
+              <li>Total de ataques detectados, requisições permitidas e inconclusivas</li>
+              <li>Gráficos das predições, atualizados em tempo real</li>
+              <li>Tabela de requisições com IP de origem, IP de destino, horário e classificação</li>
             </ul>
             <div className="horus-screenshots">
-              <img src="/assets/img/horus/1729629299664.png" alt="API REST - Endpoints" />
-              <img src="/assets/img/horus/1729864786627.png" alt="API REST - Documentação" />
+              <img src="/assets/img/horus/1729629299664.png" alt="Dashboard com o total de ataques detectados, requisições permitidas e inconclusivas" />
+              <img src="/assets/img/horus/1729864786627.png" alt="Tabela de requisições com data, IP de origem, IP de destino e classificação" />
             </div>
 
             <h3>3. API REST</h3>
             <p>Backend Flask para integração e automação:</p>
             <ul>
-              <li>Endpoints para inferência de modelos</li>
-              <li>Upload e processamento de logs</li>
-              <li>Consulta de histórico</li>
-              <li>Gerenciamento de modelos</li>
+              <li>Classificação de requisições (<code>/predict</code>)</li>
+              <li>Troca do modelo em uso (<code>/set_model</code>)</li>
+              <li>Dados dos gráficos e estado do sistema (<code>/prediction_chart</code>, <code>/log_chart</code>, <code>/status</code>)</li>
+              <li>Documentação da API (<code>/docs</code>)</li>
             </ul>
 
           </section>
@@ -564,7 +523,7 @@ docker-compose -f docker-compose-gpu.yml up -d
               </div>
             </div>
 
-            <h3>Instalação CUDA (Ubuntu/Fedora)</h3>
+            <h3>Instalação do CUDA (Ubuntu 24.04)</h3>
             <div className="horus-code-block">
               <div className="horus-code-header">
                 <span className="horus-code-lang">Bash</span>
@@ -597,46 +556,28 @@ source ~/.bashrc`}</code></pre>
           <section id="docker" className="horus-doc-section">
             <h2>Deployment com Docker</h2>
 
-            <h3>Docker Compose (CPU)</h3>
-            <div className="horus-code-block">
-              <div className="horus-code-header">
-                <span className="horus-code-lang">YAML</span>
-              </div>
-              <pre><code>{`version: '3.8'
+            <p>O repositório traz um arquivo para CPU e outro para GPU. A API sobe na porta 5000 e o dashboard na 5001.</p>
 
-services:
-  horus-api:
-    build: ./root/API
-    ports:
-      - "5000:5000"
-    volumes:
-      - ./root/API:/app
-    environment:
-      - FLASK_ENV=production
-
-  horus-web:
-    build: ./root/web
-    ports:
-      - "5001:5001"
-    depends_on:
-      - horus-api`}</code></pre>
-            </div>
-
-            <h3>Docker Compose (GPU)</h3>
-            <p>Para usar GPU dentro de containers Docker:</p>
+            <h3>CPU</h3>
             <div className="horus-code-block">
               <div className="horus-code-header">
                 <span className="horus-code-lang">Bash</span>
               </div>
-              <pre><code>{`# Instalar NVIDIA Container Toolkit
-distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
-curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
-sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
-sudo systemctl restart docker
+              <pre><code>{`docker-compose up -d --build`}</code></pre>
+            </div>
 
-# Executar com GPU
-docker-compose -f docker-compose-gpu.yml up -d`}</code></pre>
+            <h3>GPU</h3>
+            <p>
+              Instale antes o{' '}
+              <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html" target="_blank" rel="noopener noreferrer">
+                NVIDIA Container Toolkit
+              </a>.
+            </p>
+            <div className="horus-code-block">
+              <div className="horus-code-header">
+                <span className="horus-code-lang">Bash</span>
+              </div>
+              <pre><code>{`docker-compose -f docker-compose-gpu.yml up -d --build`}</code></pre>
             </div>
           </section>
 

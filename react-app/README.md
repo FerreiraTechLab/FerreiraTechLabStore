@@ -26,7 +26,6 @@ react-app/
 │   │   ├── Projects.jsx
 │   │   ├── ProjectDetails.jsx
 │   │   ├── Contact.jsx
-│   │   ├── Donates.jsx
 │   │   └── Rules.jsx
 │   ├── services/        # Configurações externas
 │   │   └── firebaseConfig.js
@@ -95,7 +94,6 @@ O `firebase.json` já está configurado para usar `react-app/dist/`
 - `/projects` - Lista de todos os projetos (do Firestore)
 - `/project/:appId` - Detalhes de um projeto específico
 - `/contact` - Página de contato
-- `/donates` - Informações de doação (PIX)
 - `/rules` - Regras para submissão de apps
 
 ## 🎨 Customização

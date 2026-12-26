@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SymphonyHero from '../components/heroes/SymphonyHero';
 import '../SymphonyDocs.css';
 
 function Symphony() {
@@ -21,46 +22,7 @@ function Symphony() {
 
   return (
     <div className="symphony-docs">
-      {/* Hero Banner */}
-      <div className="symphony-hero">
-        <div className="hero-content">
-          <span className="hero-badge">Projeto de Mestrado PGCOMP/UFBA</span>
-          <h1 className="hero-title">The Symphony Project</h1>
-          <p className="hero-subtitle">
-            Um orquestrador inteligente baseado em IA para alocação multiobjetivo no Edge–Cloud Continuum
-          </p>
-
-          <div className="hero-stats">
-            <div className="stat-item">
-              <span className="stat-number">0%</span>
-              <span className="stat-label">SLA Violations</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">25%</span>
-              <span className="stat-label">Energia Economizada</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-number">18%</span>
-              <span className="stat-label">Redução de Custos</span>
-            </div>
-          </div>
-
-          <div className="hero-actions">
-            <a
-              href="https://github.com/wesleiferreira98/The-Symphony-Project"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              <i className="fab fa-github" style={{ marginRight: '8px' }}></i>
-              Ver no GitHub
-            </a>
-            <button onClick={() => scrollToSection('quickstart')} className="btn-secondary">
-              Quick Start
-            </button>
-          </div>
-        </div>
-      </div>
+      <SymphonyHero onResults={() => scrollToSection('results')} />
 
       {/* Main Content */}
       <div className="symphony-main">
@@ -180,8 +142,8 @@ function Symphony() {
                 <h3>Por que Symphony?</h3>
                 <p>
                   Aplicações modernas exigem decisões de alocação complexas que vão além da simples latência. 
-                  O Symphony combina heurísticas clássicas com inteligência artificial para otimizar 
-                  simultaneamente SLA, consumo de energia, custos operacionais e privacidade de dados.
+                  O Symphony usa aprendizado por reforço para cumprir os prazos (SLA) das aplicações. 
+                  Energia, custo e privacidade também são objetivos do projeto, ainda não avaliados.
                 </p>
               </div>
             </div>
@@ -190,7 +152,7 @@ function Symphony() {
               Em cenários de Edge-Cloud Continuum, o sistema deve decidir dinamicamente onde executar cada aplicação: 
               em dispositivos IoT com recursos limitados, em servidores de borda com baixa latência, ou na nuvem 
               com alta capacidade computacional. O Symphony utiliza Deep Q-Networks (DQN) para aprender políticas 
-              ótimas de alocação através de aprendizado por reforço.
+              de alocação através de aprendizado por reforço.
             </p>
           </section>
 
@@ -211,7 +173,7 @@ function Symphony() {
               <li>Projetar o Symphony como um algoritmo híbrido combinando heurística + IA</li>
               <li>Implementar o modelo em simuladores (EdgeSimPy, iFogSim2) e ambientes reais</li>
               <li>Avaliar métricas de SLA, energia, custo e privacidade em diferentes cenários</li>
-              <li>Comparar o Symphony com baselines tradicionais (Tetris, First Fit) e métodos de IA puros</li>
+              <li>Comparar o Symphony com baselines tradicionais (First Fit, Best Fit) e métodos de IA puros</li>
             </ul>
           </section>
 
@@ -224,32 +186,32 @@ function Symphony() {
                 <div className="feature-icon bg-blue">
                   <i className="fas fa-robot"></i>
                 </div>
-                <h4>IA Híbrida</h4>
-                <p>Combina DQN com heurísticas clássicas para decisões rápidas e eficientes</p>
+                <h4>Aprendizado com tutor</h4>
+                <p>No início do treino, o agente imita a solução ótima; depois aprende só pela recompensa</p>
               </div>
 
               <div className="feature-item">
                 <div className="feature-icon bg-green">
-                  <i className="fas fa-leaf"></i>
+                  <i className="fas fa-stopwatch"></i>
                 </div>
-                <h4>Eficiência Energética</h4>
-                <p>Reduz consumo de energia em até 25% através de alocação inteligente</p>
+                <h4>Decisão rápida</h4>
+                <p>Cada decisão leva 0,33 ms em média</p>
               </div>
 
               <div className="feature-item">
                 <div className="feature-icon bg-yellow">
                   <i className="fas fa-chart-line"></i>
                 </div>
-                <h4>Otimização Multi-objetivo</h4>
-                <p>Balanceia SLA, custo, energia e privacidade simultaneamente</p>
+                <h4>Comparação justa</h4>
+                <p>Todas as políticas são avaliadas com as mesmas chegadas e topologias</p>
               </div>
 
               <div className="feature-item">
                 <div className="feature-icon bg-purple">
                   <i className="fas fa-sync-alt"></i>
                 </div>
-                <h4>Aprendizado Contínuo</h4>
-                <p>Adapta-se a novos padrões de carga através de aprendizado por reforço</p>
+                <h4>Cenários variados</h4>
+                <p>Topologia, carga e falhas podem ser configuradas separadamente</p>
               </div>
             </div>
           </section>
@@ -257,7 +219,10 @@ function Symphony() {
           {/* Quick Start */}
           <section id="quickstart" className="doc-section">
             <h2>Quick Start</h2>
-            <p>Começe a usar o Symphony em menos de 5 minutos:</p>
+            <p>
+              O repositório ainda não é público: o código será publicado ao final da dissertação.
+              Os comandos abaixo só vão funcionar a partir daí.
+            </p>
 
             <h3>Pré-requisitos</h3>
             <ul>
@@ -312,7 +277,7 @@ cd The-Symphony-Project
 ./setup.sh --training
 source symphony-venv/bin/activate
 cd symphony-training
-python src/train/train_dqn_agent.py`}</code></pre>
+python src/train/sv3/train_sv3_pure_rl.py`}</code></pre>
             </div>
 
             <h3>Apenas Web Interface</h3>
@@ -375,10 +340,9 @@ cd symphony-web
 
             <h4>4. Camada de Orquestração (Symphony)</h4>
             <ul>
-              <li><strong>Monitoramento:</strong> Coleta métricas (CPU, memória, rede, energia, custo)</li>
-              <li><strong>Previsor:</strong> Usa ML para prever picos de carga e mobilidade</li>
-              <li><strong>Decisor de Alocação:</strong> Algoritmo híbrido (heurística + IA)</li>
-              <li><strong>Executor:</strong> Despacha a tarefa para o nó escolhido</li>
+              <li><strong>Monitoramento:</strong> Coleta métricas (carga, latência e disponibilidade dos servidores)</li>
+              <li><strong>Decisor de Alocação:</strong> Política aprendida ou heurística</li>
+              <li><strong>Executor:</strong> Aloca a aplicação no nó escolhido, em simulação</li>
               <li><strong>Feedback/Aprendizado:</strong> Ajusta políticas com base no desempenho observado</li>
             </ul>
           </section>
@@ -421,8 +385,8 @@ cd symphony-web
 
             <ol>
               <li><strong>Simulação:</strong> EdgeSimPy gera cenários sintéticos de alocação</li>
-              <li><strong>Treinamento:</strong> DQN aprende políticas ótimas através de tentativa e erro</li>
-              <li><strong>Checkpoint:</strong> Modelos treinados são salvos como arquivos .pt</li>
+              <li><strong>Treinamento:</strong> DQN aprende uma política de alocação por tentativa e erro</li>
+              <li><strong>Checkpoint:</strong> Modelos treinados são salvos em checkpoints</li>
               <li><strong>Inferência:</strong> Backend FastAPI carrega modelos para uso em tempo real</li>
               <li><strong>Visualização:</strong> Frontend React exibe decisões e métricas interativamente</li>
             </ol>
@@ -435,7 +399,7 @@ cd symphony-web
 
             <h3>Heurísticas de Referência</h3>
             <ul>
-              <li><strong>Tetris:</strong> Baseline clássico de alocação</li>
+              <li><strong>Least Loaded:</strong> Escolhe o nó viável com menor carga</li>
               <li><strong>First Fit / Best Fit:</strong> Algoritmos determinísticos</li>
             </ul>
 
@@ -443,7 +407,7 @@ cd symphony-web
             <ul>
               <li><strong>DQN (Deep Q-Networks):</strong> Adequado para decisões rápidas em estados discretos</li>
               <li><strong>PPO (Proximal Policy Optimization):</strong> Robusto em ambientes contínuos</li>
-              <li><strong>MARL (Multi-Agent RL):</strong> Agentes distribuídos aprendendo cooperativamente</li>
+              <li><strong>GCN e GAT:</strong> Redes neurais em grafos, na segunda geração do projeto</li>
             </ul>
           </section>
 
@@ -456,58 +420,58 @@ cd symphony-web
                 <div className="feature-icon bg-blue">
                   <i className="fas fa-tachometer-alt"></i>
                 </div>
-                <h4>SLA Compliance</h4>
-                <p>Taxa de violação de acordos de nível de serviço</p>
+                <h4>SLA</h4>
+                <p>Porcentagem de aplicações que cumprem o prazo</p>
               </div>
 
               <div className="feature-item">
                 <div className="feature-icon bg-green">
-                  <i className="fas fa-bolt"></i>
+                  <i className="fas fa-clock"></i>
                 </div>
-                <h4>Consumo de Energia</h4>
-                <p>Eficiência energética da infraestrutura</p>
+                <h4>Latência</h4>
+                <p>Tempo de resposta das aplicações alocadas</p>
               </div>
 
               <div className="feature-item">
                 <div className="feature-icon bg-yellow">
-                  <i className="fas fa-dollar-sign"></i>
+                  <i className="fas fa-balance-scale"></i>
                 </div>
-                <h4>Custo Operacional</h4>
-                <p>Redução de custos de computação</p>
+                <h4>Balanceamento</h4>
+                <p>Distribuição da carga entre os servidores</p>
               </div>
 
               <div className="feature-item">
                 <div className="feature-icon bg-purple">
-                  <i className="fas fa-shield-alt"></i>
+                  <i className="fas fa-stopwatch"></i>
                 </div>
-                <h4>Privacidade</h4>
-                <p>Proteção de dados sensíveis</p>
+                <h4>Custo da decisão</h4>
+                <p>Tempo que a política leva para escolher um nó</p>
               </div>
             </div>
+            <p>Energia, custo operacional e privacidade estão planejados para as próximas etapas.</p>
           </section>
 
           {/* Resultados */}
           <section id="results" className="doc-section">
-            <h2>Resultados Alcançados</h2>
+            <h2>Resultados preliminares</h2>
 
             <div className="info-card">
               <div className="info-card-icon">
                 <i className="fas fa-trophy"></i>
               </div>
               <div className="info-card-content">
-                <h3>Desempenho do Symphony V7</h3>
+                <h3>SYRA, a política de decisão do Symphony</h3>
                 <ul>
-                  <li><strong>0% de Violações de SLA:</strong> Garantia total de cumprimento de requisitos</li>
-                  <li><strong>25% de Economia de Energia:</strong> Redução significativa no consumo</li>
-                  <li><strong>18% de Redução de Custos:</strong> Otimização de recursos computacionais</li>
-                  <li><strong>Balanceamento de Carga:</strong> Distribuição equilibrada entre servidores (Gini &lt; 0.2)</li>
+                  <li><strong>78,7% dos prazos (SLA) cumpridos</strong>, contra 70,8% da melhor heurística, na média de quatro topologias</li>
+                  <li><strong>41% da distância até o ótimo</strong> recuperada em relação à melhor regra fixa</li>
+                  <li><strong>0,33 ms por decisão</strong></li>
                 </ul>
               </div>
             </div>
 
             <p>
-              Esses resultados demonstram a eficácia da abordagem híbrida do Symphony, superando tanto 
-              heurísticas tradicionais quanto métodos de IA puros em cenários de larga escala.
+              Resultados preliminares, obtidos em simulação com capacidade limitada. O ótimo é calculado
+              conhecendo de antemão todas as requisições, por isso serve como teto de comparação.
             </p>
           </section>
         </main>

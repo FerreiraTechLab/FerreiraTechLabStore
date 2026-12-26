@@ -1,0 +1,435 @@
+/* Aberturas dos projetos: fontes e botões em comum, cena própria em cada uma. */
+.hero-sy,
+.hero-ho,
+.hero-mb {
+  overflow: hidden;
+  padding-top: 3.5rem;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  line-height: 1.5;
+}
+
+.hero-sy h1,
+.hero-ho h1,
+.hero-mb h1 {
+  margin: 0;
+  color: inherit;
+  font: 700 clamp(2.4rem, 1.4rem + 4.4vw, 4.75rem) / 1.05 var(--ftl-mono);
+}
+
+.hero-context,
+.hero-registry {
+  margin: 0 0 0.75rem;
+  color: var(--hero-soft);
+  font: 1.05rem/1.4 var(--ftl-mono);
+}
+
+.hero-lead {
+  max-width: 34em;
+  margin: 1.25rem 0;
+  font-size: 1.2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-button {
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--hero-accent);
+  border-radius: 0;
+  background: var(--hero-accent);
+  color: var(--hero-bg);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.hero-button-quiet {
+  background: transparent;
+  color: var(--hero-ink);
+}
+
+.hero-button:hover {
+  border-color: var(--hero-ink);
+  background: var(--hero-ink);
+  color: var(--hero-bg);
+}
+
+.hero-sy :focus-visible,
+.hero-ho :focus-visible,
+.hero-mb :focus-visible {
+  outline: 3px solid var(--hero-ink);
+  outline-offset: 3px;
+}
+
+/* Symphony: partitura */
+.hero-sy {
+  --hero-bg: #4a3285;
+  --hero-ink: #fff;
+  --hero-soft: #d9cdf5;
+  --hero-accent: #ffd37a;
+  padding-bottom: 3rem;
+}
+
+.hero-score {
+  display: block;
+  width: 100%;
+  max-width: 1500px;
+  margin: 1.5rem auto;
+}
+
+.hero-score text {
+  fill: var(--hero-soft);
+  font: 22px var(--ftl-mono);
+}
+
+.hero-score .staff {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.4;
+  stroke-width: 2;
+}
+
+.hero-score .note {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 3;
+  animation: sy-note linear infinite;
+}
+
+.hero-score .baton {
+  stroke: var(--hero-accent);
+  stroke-width: 3;
+  animation: sy-baton linear infinite;
+}
+
+@keyframes sy-baton {
+  to { transform: translateX(1000px); }
+}
+
+@keyframes sy-note {
+  0%, 9% { fill: #ffd37a; stroke: #ffd37a; }
+  16%, 100% { fill: #fff; stroke: #fff; }
+}
+
+.hero-sy-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+}
+
+.hero-sy-notes p {
+  flex: 1 1 24rem;
+  max-width: 38em;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.hero-sy-notes strong {
+  color: var(--hero-accent);
+  font: 700 1.5rem var(--ftl-mono);
+}
+
+/* Hórus: vigia o tráfego */
+.hero-ho {
+  --hero-bg: #0c1b33;
+  --hero-ink: #fff;
+  --hero-soft: #a9c3e6;
+  --hero-accent: #35c3f3;
+  --watch: #35c3f3;
+}
+
+.hero-ho.is-attack {
+  --watch: #ff5c4d;
+}
+
+.hero-ho-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-eye {
+  width: 100%;
+}
+
+.eye-line {
+  fill: none;
+  stroke: var(--watch);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+
+.eye-iris {
+  fill: var(--watch);
+  transition: fill 0.3s;
+}
+
+.eye-pupil {
+  fill: var(--hero-bg);
+}
+
+.eye-iris,
+.eye-pupil {
+  animation: ho-look 7s ease-in-out infinite;
+}
+
+.is-attack .eye-iris,
+.is-attack .eye-pupil {
+  animation: none;
+  transform: translateX(18px);
+}
+
+@keyframes ho-look {
+  0%, 20%, 100% { transform: translateX(-34px); }
+  50%, 70% { transform: translateX(34px); }
+}
+
+.hero-traffic svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-top: 1rem;
+}
+
+.hero-traffic rect {
+  fill: #2d5f94;
+  transform-origin: 0 150px;
+  transition: transform 0.45s ease-out, fill 0.3s;
+}
+
+.is-attack .hero-traffic .burst {
+  fill: #ff5c4d;
+}
+
+.hero-ho-status {
+  background: #061021;
+}
+
+.hero-ho-status .ftl-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.8rem;
+}
+
+.hero-ho-status p {
+  margin: 0;
+  color: var(--watch);
+  font: 700 1.1rem var(--ftl-mono);
+}
+
+.hero-ho-status button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--hero-soft);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.hero-ho-status button:hover {
+  background: #fff;
+  color: #061021;
+}
+
+.hero-ho-status small {
+  margin-left: auto;
+  color: var(--hero-soft);
+}
+
+/* MicroBotPy: código que move o robô */
+.hero-mb {
+  --hero-bg: #e3f6ea;
+  --hero-ink: #0c3325;
+  --hero-soft: #2a6049;
+  --hero-accent: #08704e;
+  padding-bottom: 3rem;
+}
+
+.hero-mb-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 0 3rem;
+}
+
+.hero-mb .hero-lead {
+  margin: 0 0 0.75rem;
+}
+
+.hero-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  margin: 1.5rem 0;
+  border: 2px solid var(--hero-ink);
+}
+
+.hero-code {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #0c3325;
+  color: #d5f2e2;
+}
+
+.hero-code pre {
+  margin: 0;
+  padding: 1.5rem;
+  overflow-x: auto;
+  background: none;
+  color: inherit;
+  font: 1.1rem/1.6 var(--ftl-mono);
+  white-space: pre;
+}
+
+.hero-code code {
+  display: block;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.hero-code mark {
+  padding: 0;
+  background: none;
+  color: #ffd166;
+}
+
+.hero-code output {
+  display: inline;
+  padding: 0;
+  color: #7fe3b0;
+}
+
+.hero-run {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid #2a6049;
+}
+
+.hero-run button {
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: 700 1.1rem var(--ftl-mono);
+}
+
+.hero-run button + button {
+  border-left: 2px solid #2a6049;
+}
+
+.hero-run button:hover:enabled {
+  background: #ffd166;
+  color: #0c3325;
+}
+
+.hero-run button:disabled {
+  color: #7fa794;
+  cursor: not-allowed;
+}
+
+.hero-run button:focus-visible {
+  outline-color: #ffd166;
+  outline-offset: -4px;
+}
+
+.hero-track {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+
+.track-line {
+  stroke: #0c3325;
+  stroke-width: 10;
+  stroke-dasharray: 26 16;
+  opacity: 0.18;
+}
+
+.track-object { fill: #e4572e; }
+
+.robot { transition: transform 0.6s ease-in-out; }
+.robot .wheel { fill: #0c3325; }
+.robot .body { fill: #12a06f; }
+.robot .chip { fill: #dfe7e3; }
+.robot .sensor { fill: #0c3325; }
+.robot text { fill: #0c3325; font: 700 17px var(--ftl-mono); }
+.robot .beam { fill: #12a06f; opacity: 0.3; }
+.robot .beam.hit { fill: #e4572e; opacity: 0.8; }
+
+@media (max-width: 860px) {
+  .hero-sy,
+  .hero-ho,
+  .hero-mb {
+    padding-top: 2rem;
+  }
+
+  .hero-ho-grid,
+  .hero-mb-top,
+  .hero-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-ho-grid {
+    gap: 1.5rem;
+  }
+
+  .hero-eye {
+    max-width: 260px;
+  }
+
+  .hero-mb .hero-lead {
+    margin-top: 1rem;
+  }
+
+  /* Mostra a pauta maior, cortando o fim, em vez de encolher tudo */
+  .symphony-docs .hero-score {
+    width: 760px;
+    max-width: none;
+  }
+
+  .hero-ho-status small {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-code pre {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-score .note,
+  .hero-score .baton,
+  .eye-iris,
+  .eye-pupil {
+    animation: none;
+  }
+
+  .hero-score .baton {
+    display: none;
+  }
+
+  .robot,
+  .hero-traffic rect {
+    transition: none;
+  }
+}
+
+.hero-registry + .hero-buttons {
+  margin-top: 28px;
+}

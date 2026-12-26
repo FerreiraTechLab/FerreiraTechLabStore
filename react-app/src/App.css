@@ -1,7 +1,5 @@
 /* Reset e Configurações Globais */
 body {
-  font-family: 'Roboto', 'Arial', sans-serif;
-  background-color: #f8f9fa;
   margin: 0;
   padding: 0;
   width: 100%;
@@ -274,37 +272,6 @@ main {
   font-weight: bold;
   color: #333;
   margin-bottom: 20px;
-}
-
-/* Donation Page */
-.donation-container {
-  max-width: 1200px !important;
-  margin: 40px auto !important;
-  text-align: center;
-  background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 40px;
-}
-
-.donation-container p {
-  font-size: 1.2em;
-  color: #555;
-}
-
-.qr-code {
-  margin: 30px 0;
-  padding: 20px;
-  border-radius: 10px;
-  background-color: #f1f1f1;
-  display: inline-block;
-}
-
-.pix-key {
-  font-size: 1.2em;
-  font-weight: bold;
-  margin-top: 10px;
-  color: #444;
 }
 
 /* Footer */

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import MicroBotHero from '../components/heroes/MicroBotHero';
 import '../MicroBotPyDocs.css';
 
 function MicroBotPy() {
@@ -21,60 +22,7 @@ function MicroBotPy() {
 
   return (
     <div className="microbotpy-docs">
-      {/* Hero Banner */}
-      <div className="microbotpy-hero">
-        <div className="microbotpy-hero-content">
-          <div className="microbotpy-inpi-badge">
-            <i className="fas fa-certificate"></i>
-            <span>Registrado no INPI • BR512023003083-0</span>
-          </div>
-          <span className="microbotpy-badge">Iniciação Científica - UESB</span>
-          <h1 className="microbotpy-title">MicroBotPy</h1>
-          <p className="microbotpy-subtitle">
-            Framework de alto nível para robótica educacional com MicroPython e ESP32.
-            Simplificando a programação de microcontroladores para iniciantes.
-          </p>
-
-          <div className="microbotpy-stats">
-            <div className="microbotpy-stat-item">
-              <span className="microbotpy-stat-number">ESP32</span>
-              <span className="microbotpy-stat-label">Microcontrolador</span>
-            </div>
-            <div className="microbotpy-stat-item">
-              <span className="microbotpy-stat-number">Python</span>
-              <span className="microbotpy-stat-label">Linguagem</span>
-            </div>
-            <div className="microbotpy-stat-item">
-              <span className="microbotpy-stat-number">INPI</span>
-              <span className="microbotpy-stat-label">Registrado</span>
-            </div>
-          </div>
-
-          <div className="microbotpy-actions">
-            <a
-              href="https://github.com/wesleiferreira98/MicroBotPy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="microbotpy-btn-primary"
-            >
-              <i className="fab fa-github" style={{ marginRight: '8px' }}></i>
-              Ver no GitHub
-            </a>
-            <a
-              href="https://microbotpy.web.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="microbotpy-btn-secondary"
-            >
-              <i className="fas fa-globe" style={{ marginRight: '8px' }}></i>
-              Acessar Site
-            </a>
-            <button onClick={() => scrollToSection('quickstart')} className="microbotpy-btn-tertiary">
-              Quick Start
-            </button>
-          </div>
-        </div>
-      </div>
+      <MicroBotHero onQuickStart={() => scrollToSection('quickstart')} />
 
       {/* Main Content */}
       <div className="microbotpy-main">
