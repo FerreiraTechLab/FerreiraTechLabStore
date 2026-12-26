@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { collection, getDocsFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import { apps as localApps } from './projects';
+import { linkSeguro } from './linkSeguro';
 
 const corrigirTexto = (texto) => texto?.replace(/\butilitario\b/gi, 'Utilitário');
 const chave = (nome) => (nome || '').toLowerCase().replace(/\s+/g, '');
@@ -27,7 +28,7 @@ function useStoreApps() {
               screenshot: data.screenshotsUrls?.[0] || local?.screenshot,
               category: corrigirTexto(data.categoria) || 'Outros',
               summary: corrigirTexto(data.descricaoCurta),
-              downloadUrl: data.apkUrl,
+              downloadUrl: linkSeguro(data.apkUrl),
               to: `/project/${doc.id}`,
             };
           })

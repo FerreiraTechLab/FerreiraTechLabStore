@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { doc, getDocFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
+import { linkSeguro } from '../data/linkSeguro';
 
 const split = (text, separator) =>
   (text || '').split(separator).map((item) => item.trim().replace(/,$/, '')).filter(Boolean);
@@ -77,8 +78,8 @@ function ProjectDetails() {
       name={app.nome}
       logo={app.logoUrl || '/assets/img/logo.png'}
       summary={app.descricaoCurta}
-      downloadUrl={app.apkUrl}
-      repoUrl={app.repoLink || app.repoUrl}
+      downloadUrl={linkSeguro(app.apkUrl)}
+      repoUrl={linkSeguro(app.repoLink || app.repoUrl)}
       notice="O download ainda não está disponível."
       screenshots={(app.screenshotsUrls || []).map((src, index) => ({
         src,
