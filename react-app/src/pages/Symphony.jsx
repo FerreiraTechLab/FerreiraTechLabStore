@@ -143,7 +143,7 @@ function Symphony() {
                 <p>
                   Aplicações modernas exigem decisões de alocação complexas que vão além da simples latência. 
                   O Symphony usa aprendizado por reforço para cumprir os prazos (SLA) das aplicações. 
-                  Energia, custo e privacidade também são objetivos do projeto, ainda não avaliados.
+                  Energia, custo e privacidade ficam para etapas futuras.
                 </p>
               </div>
             </div>
@@ -163,18 +163,20 @@ function Symphony() {
 
             <h3>Objetivo Geral</h3>
             <p>
-              Desenvolver e avaliar o Symphony, um orquestrador inteligente baseado em IA, capaz de aprender e 
-              adaptar-se continuamente para otimizar múltiplos objetivos na alocação de serviços entre nuvem, 
-              borda e dispositivos IoT.
+              Desenvolver o Symphony e usá-lo para comparar políticas aprendidas, da família SYRA, com regras
+              simples, planejadores e a solução ótima, medindo os prazos cumpridos (SLA) e o tempo de decisão
+              em cenários simulados.
             </p>
 
             <h3>Objetivos Específicos</h3>
             <ul>
-              <li>Mapear o estado da arte em heurísticas, metaheurísticas e IA aplicadas à alocação no continuum</li>
-              <li>Projetar o Symphony como um algoritmo híbrido combinando heurística + IA</li>
-              <li>Implementar o modelo em simuladores (EdgeSimPy, iFogSim2) e ambientes reais</li>
-              <li>Avaliar métricas de SLA, energia, custo e privacidade em diferentes cenários</li>
-              <li>Comparar o Symphony com baselines tradicionais (First Fit, Best Fit) e métodos de IA puros</li>
+              <li>Modelar aplicações, servidores, enlaces e falhas em um ambiente comum de simulação</li>
+              <li>Calcular a solução ótima de cada episódio, para saber até onde uma política pode chegar</li>
+              <li>Desenvolver a SYRA, para topologias fixas, e a SYRA-G, para redes que mudam de forma e tamanho</li>
+              <li>Comparar todas as políticas com as mesmas chegadas, descontando do prazo o tempo de decisão</li>
+              <li>Testar as políticas com prazos apertados, quedas de servidores e redes não vistas no treino</li>
+              <li>Identificar o que mais pesa na qualidade: a informação recebida, o treinamento ou a arquitetura da rede</li>
+              <li>Oferecer uma interface web para configurar, executar e acompanhar os experimentos</li>
             </ul>
           </section>
 
