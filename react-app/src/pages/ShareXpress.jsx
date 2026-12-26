@@ -6,7 +6,6 @@ const screenshots = [
   { src: '/assets/img/sharexpress/captura1.png', alt: 'Escolha entre enviar e receber arquivos' },
   { src: '/assets/img/sharexpress/captura2.png', alt: 'Lista de servidores disponíveis na rede' },
   { src: '/assets/img/sharexpress/captura3.png', alt: 'Conexão manual por endereço IP e porta' },
-  { src: '/assets/img/sharexpress/captura4.png', alt: 'Progresso do envio de um arquivo' },
   { src: '/assets/img/sharexpress/captura5.png', alt: 'Informações do servidor de recepção' },
   { src: '/assets/img/sharexpress/captura6.png', alt: 'Lista de arquivos recebidos' },
 ];
