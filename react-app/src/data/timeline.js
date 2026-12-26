@@ -11,7 +11,7 @@ export const timeline = [
       { when: 'jun–jul', text: 'Trabalho aceito no SBSeg’26, também na categoria CTA.' },
       { when: 'ago', text: 'Criação do ROM Splitter, que divide os jogos entre dois cartões SD.' },
       { when: 'out', text: 'Criação do KPM, que distribui ports entre consoles com BitTorrent.' },
-      { when: '10 out', text: 'Participação no AWS Community.' },
+      { when: '10 out', text: 'AWS Community Day Nordeste, no SENAI CIMATEC, em Salvador.' },
       { when: 'nov', text: 'Qualificação do mestrado e criação do PortBench, que virtualiza firmwares de portáteis no PC.' },
       { when: '5–7 dez', text: 'Bahia Tech Experience (BTX), em Salvador.' },
       { when: '12 dez', text: 'DevFest Salvador, na UCSal.' },
