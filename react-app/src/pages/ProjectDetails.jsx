@@ -92,6 +92,7 @@ function ProjectDetails() {
       permissions={listarPermissoes(app.permissoes)}
       changelog={split(app.changelog, '\n')}
       facts={[
+        ['Versão', app.versao],
         ['Arquitetura', Array.isArray(app.arquiteturaSuportada) && app.arquiteturaSuportada.join(', ')],
         ['Download', size(app.tamanhoDownload)],
         ['Instalado', size(app.tamanhoInstalado)],
