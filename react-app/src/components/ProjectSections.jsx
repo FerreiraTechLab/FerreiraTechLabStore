@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProjectArt from './ProjectArt';
-import { research, handhelds, apps } from '../data/projects';
+import Phones from './Phones';
+import { research, handhelds } from '../data/projects';
 
 function ProjectAction({ action, name }) {
   if (action.to) {
@@ -64,26 +65,16 @@ export function HandheldSection() {
   );
 }
 
-function AppRow({ app }) {
-  const content = (
-    <>
-      <img src={app.logo || '/assets/img/logo.png'} alt="" loading="lazy" />
-      <span className="ftl-app-name">{app.name}</span>
-      <span className="ftl-app-summary">{app.summary}</span>
-      <span className="ftl-app-state">{app.to ? 'Detalhes →' : 'Em breve'}</span>
-    </>
-  );
-  return <li>{app.to ? <Link to={app.to}>{content}</Link> : <div>{content}</div>}</li>;
-}
-
-export function AppsSection({ extraApps = [], children }) {
+// Convite para a loja, que tem página própria.
+export function StoreTeaser() {
   return (
-    <section className="ftl-section" aria-labelledby="aplicativos">
-      <h2 id="aplicativos">Aplicativos</h2>
-      <ul className="ftl-apps">
-        {[...extraApps, ...apps].map((app) => <AppRow key={app.id} app={app} />)}
-      </ul>
-      {children}
+    <section className="ftl-teaser" aria-labelledby="aplicativos">
+      <div>
+        <h2 id="aplicativos">Loja de aplicativos</h2>
+        <p>Área Salva, PDF Shield, ShareXpress e outros aplicativos Android do laboratório.</p>
+        <Link className="ftl-button" to="/store">Abrir a loja</Link>
+      </div>
+      <Phones />
     </section>
   );
 }

@@ -92,7 +92,8 @@ O `firebase.json` já está configurado para usar `react-app/dist/`
 ## Rotas da Aplicação
 
 - `/` - Homepage com features
-- `/projects` - Lista de todos os projetos (do Firestore)
+- `/projects` - Pesquisa e ferramentas para portáteis
+- `/store` - Loja de aplicativos (Firestore)
 - `/project/:appId` - Detalhes de um projeto específico
 - `/contact` - Página de contato
 - `/rules` - Regras para submissão de apps

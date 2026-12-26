@@ -24,6 +24,27 @@ function SymphonyArt() {
   );
 }
 
+function HorusArt() {
+  return (
+    <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      {Array.from({ length: 26 }, (_, i) => {
+        const burst = i > 18 && i < 25;
+        const height = burst ? 70 + ((i * 29) % 40) : 12 + ((i * 37) % 22);
+        return <rect key={i} x={i * 20 + 3} y={260 - height} width="14" height={height} fill={burst ? '#ff5c4d' : '#2d5f94'} />;
+      })}
+      <g transform="translate(56 14) scale(.72)">
+        <g fill="none" stroke="#35c3f3" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M36 78C110 22 268 14 388 70" />
+          <path d="M30 138C96 66 236 56 322 128L394 134M30 138C104 190 236 194 322 128" />
+          <path d="M150 178L142 268L176 180M206 178C224 236 276 276 326 262C366 250 366 200 330 200C304 200 302 234 326 234" />
+        </g>
+        <circle cx="200" cy="128" r="40" fill="#35c3f3" />
+        <circle cx="200" cy="128" r="15" fill="#0c1b33" />
+      </g>
+    </svg>
+  );
+}
+
 function MicroBotArt() {
   const pins = Array.from({ length: 12 }, (_, i) => 92 + i * 20);
   return (
@@ -104,6 +125,7 @@ function RomSplitterArt() {
 
 const ART = {
   symphony: SymphonyArt,
+  horus: HorusArt,
   microbotpy: MicroBotArt,
   portbench: PortBenchArt,
   kpm: KpmArt,
@@ -114,11 +136,7 @@ function ProjectArt({ id }) {
   const Art = ART[id];
   return (
     <div className={`ftl-art ftl-art-${id}`}>
-      {id === 'horus' ? (
-        <img src="/assets/img/horus/1729629299664.png" alt="Painel do Hórus com contagem de ataques detectados e gráficos de rede" loading="lazy" />
-      ) : (
-        <Art />
-      )}
+      <Art />
     </div>
   );
 }

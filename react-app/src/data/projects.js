@@ -1,4 +1,4 @@
-// Fonte única dos projetos exibidos na home e em /projects.
+// Fonte única dos projetos exibidos na home, em /projects e na loja (/store).
 // action.to = página deste site; action.href = endereço externo.
 
 export const research = [
@@ -61,12 +61,14 @@ export const handhelds = [
   },
 ];
 
-// Os demais aplicativos vêm do Firestore, em /projects.
+// Os demais aplicativos da loja vêm do Firestore (useStoreApps.js).
 export const apps = [
   {
     id: 'sharexpress',
     name: 'ShareXpress',
     logo: '/assets/img/sharexpress/app-logo.png',
+    screenshot: '/assets/img/sharexpress/captura1.png',
+    category: 'Multiplataforma',
     summary: 'Compartilha arquivos e textos entre dispositivos e sistemas diferentes.',
     to: '/sharexpress',
   },
@@ -74,6 +76,7 @@ export const apps = [
     id: 'torrentwave',
     name: 'TorrentWave',
     logo: '/assets/img/torrentwave/app-logo.png',
+    category: 'Em breve',
     summary: 'Cliente torrent para dispositivos móveis.',
   },
 ];

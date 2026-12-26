@@ -19,10 +19,10 @@ function AppPage({ name, logo, summary, downloadUrl, repoUrl, notice, screenshot
 
   return (
     <main className="ftl-page ftl-wrap">
-      <header className="ftl-intro ftl-app-intro">
+      <header className="ftl-intro ftl-intro-store ftl-app-intro">
         <img src={logo} alt="" />
         <div>
-          <p className="ftl-byline"><Link to="/projects#aplicativos">← Aplicativos</Link></p>
+          <p className="ftl-byline"><Link to="/store">← Loja</Link></p>
           <h1>{name}</h1>
           {summary && <p>{summary}</p>}
           {(downloadUrl || repoUrl) && (

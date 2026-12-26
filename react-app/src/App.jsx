@@ -8,6 +8,7 @@ import Horus from './pages/Horus';
 import MicroBotPy from './pages/MicroBotPy';
 import ShareXpress from './pages/ShareXpress';
 import Projects from './pages/Projects';
+import Store from './pages/Store';
 import ProjectDetails from './pages/ProjectDetails';
 import Contact from './pages/Contact';
 import Rules from './pages/Rules';
@@ -28,6 +29,7 @@ function App() {
           <Route path="/microbotpy" element={<MicroBotPy />} />
           <Route path="/sharexpress" element={<ShareXpress />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/store" element={<Store />} />
           <Route path="/project/:appId" element={<ProjectDetails />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/rules" element={<Rules />} />

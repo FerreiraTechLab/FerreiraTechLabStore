@@ -47,7 +47,7 @@ function ProjectDetails() {
     return <Message title="Carregando aplicativo…" role="status" />;
   }
 
-  const back = <p><Link className="ftl-action" to="/projects#aplicativos">Ver todos os aplicativos</Link></p>;
+  const back = <p><Link className="ftl-action" to="/store">Ver todos os aplicativos</Link></p>;
 
   if (result.error) {
     return (

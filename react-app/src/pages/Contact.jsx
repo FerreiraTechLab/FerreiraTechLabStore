@@ -17,7 +17,7 @@ function Contact() {
           <p>
             A FerreiraTechLab é onde publico esse trabalho: o <Link to="/symphony">Symphony</Link>,
             o <Link to="/horus">Hórus-CDS</Link>, as ferramentas para portáteis retrô e
-            os <Link to="/projects#aplicativos">aplicativos</Link>.
+            os <Link to="/store">aplicativos</Link>.
           </p>
           <dl className="ftl-skills">
             <dt>Linguagens</dt>
