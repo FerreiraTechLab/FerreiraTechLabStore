@@ -5,7 +5,10 @@ import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
 
 const split = (text, separator) =>
-  (text || '').split(separator).map((item) => item.trim()).filter(Boolean);
+  (text || '').split(separator).map((item) => item.trim().replace(/,$/, '')).filter(Boolean);
+
+// A lista vem em um texto só; vírgula seguida de minúscula faz parte da frase.
+const ITEM = /,\s*(?=\p{Lu})/u;
 
 const size = (value) => value && `~${value} MiB`;
 
@@ -81,8 +84,8 @@ function ProjectDetails() {
         src,
         alt: `Tela ${index + 1} do ${app.nome}`,
       }))}
-      features={split(app.funcionalidades, ',')}
-      requirements={split(app.requisitos, ',')}
+      features={split(app.funcionalidades, ITEM)}
+      requirements={split(app.requisitos, /\n|,\s*(?=\p{Lu})/u)}
       changelog={split(app.changelog, '\n')}
       facts={[
         ['Arquitetura', Array.isArray(app.arquiteturaSuportada) && app.arquiteturaSuportada.join(', ')],

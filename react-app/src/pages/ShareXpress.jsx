@@ -8,7 +8,8 @@ function ShareXpress() {
       name="ShareXpress"
       logo="/assets/img/sharexpress/app-logo.png"
       summary="Compartilha arquivos e textos entre dispositivos e sistemas diferentes."
-      notice="O download ainda não está disponível por aqui."
+      repoUrl="https://github.com/wesleiferreira98/ShareXpress"
+      notice="O APK está na loja."
       screenshots={[
         image('captura1.png', 'Escolha entre enviar e receber arquivos'),
         image('captura2.png', 'Lista de servidores disponíveis na rede'),
