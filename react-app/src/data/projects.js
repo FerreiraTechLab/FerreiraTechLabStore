@@ -52,7 +52,7 @@ export const handhelds = [
     step: 'Organizar',
     name: 'ROM Splitter',
     summary: 'Divide os jogos entre dois cartões SD, e o console continua vendo uma só biblioteca.',
-    facts: ['ArkOS e dArkOS', '1.0.0-rc19 · GPL-3.0'],
+    facts: ['ArkOS e dArkOS', 'Pré-lançamento · GPL-3.0'],
     action: { label: 'Visitar site', href: 'https://romsplitter-ferreiratechlab.web.app/pt-br/' },
   },
 ];
