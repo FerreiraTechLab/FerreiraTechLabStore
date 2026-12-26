@@ -105,7 +105,7 @@ const OBJECTS = [
   },
   {
     name: 'ROM Splitter',
-    href: 'https://github.com/FerreiraTechLab/ArkOs-DarkOS-ROM-Splitter/releases',
+    href: 'https://romsplitter-ferreiratechlab.web.app/pt-br/',
     art: (
       <>
         {[[8, '#1f2a5a', '#fff', 'SD1', -4], [92, '#f7c52b', '#1f2a5a', 'SD2', 4]].map(([x, fill, ink, label, tilt]) => (
