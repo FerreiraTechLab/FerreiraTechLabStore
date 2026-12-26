@@ -5,8 +5,9 @@ import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
 import { linkSeguro } from '../data/linkSeguro';
 
+// O portal novo grava listas; os apps antigos têm tudo em um texto só.
 const split = (text, separator) =>
-  (text || '').split(separator).map((item) => item.trim().replace(/,$/, '')).filter(Boolean);
+  Array.isArray(text) ? text : (text || '').split(separator).map((item) => item.trim().replace(/,$/, '')).filter(Boolean);
 
 // A lista vem em um texto só; vírgula seguida de minúscula faz parte da frase.
 const ITEM = /,\s*(?=\p{Lu})/u;
