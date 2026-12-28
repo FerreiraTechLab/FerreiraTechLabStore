@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SISTEMAS, sistemaDoVisitante } from '../data/plataformas';
 import IconeSistema from './IconeSistema';
@@ -11,7 +11,8 @@ function Escolha({ nome, downloads, fechar }) {
     .filter(([sistema]) => downloads.some((item) => item.sistema === sistema))
     .sort(([a], [b]) => (b === visitante) - (a === visitante));
 
-  useEffect(() => {
+  // Layout: fecha antes de sair da página, para o foco voltar ao botão que abriu
+  useLayoutEffect(() => {
     const atual = janela.current;
     if (!atual.open) atual.showModal();
     return () => atual.close();

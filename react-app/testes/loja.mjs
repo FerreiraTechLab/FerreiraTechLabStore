@@ -124,6 +124,42 @@ const roteiro = async () => {
   conferir('no computador começa pelas telas do PC', (await telas()) === 'logo.png', await telas());
   await clicar('Celular', '.ftl-screens-head');
   conferir('troca para as telas do celular', (await telas()) === 'captura1.png,captura2.png' && (await pagina.$eval('.ftl-screens-head [aria-pressed=true]', (b) => b.innerText)) === 'Celular');
+  // Galeria
+  const naGaleria = () => pagina.$eval('.ftl-gallery', (d) => `${d.querySelector('p').innerText} ${d.querySelector('img').src.split('/').pop()}`).catch(() => 'fechada');
+  await pagina.click('.ftl-screens button:nth-child(2)');
+  await pagina.waitForSelector('.ftl-gallery[open]');
+  conferir('abre na captura clicada', (await naGaleria()) === '2 de 2 captura2.png', await naGaleria());
+  conferir('página desfocada atrás', (await pagina.evaluate(() => getComputedStyle(document.querySelector('.ftl-gallery'), '::backdrop').backdropFilter)) === 'blur(12px)');
+  await pagina.click('.ftl-gallery-next');
+  conferir('seta avança e volta ao começo', (await naGaleria()) === '1 de 2 captura1.png', await naGaleria());
+  await pagina.keyboard.press('ArrowLeft');
+  conferir('setas do teclado', (await naGaleria()) === '2 de 2 captura2.png', await naGaleria());
+  const arrastar = (de, ate) => pagina.evaluate((x1, x2) => {
+    const alvo = document.querySelector('.ftl-gallery img');
+    const em = (x) => new Touch({ identifier: 1, target: alvo, clientX: x, clientY: 300 });
+    alvo.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [em(x1)], changedTouches: [em(x1)] }));
+    alvo.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [em(x2)] }));
+  }, de, ate);
+  await arrastar(100, 300);
+  await espera(100);
+  conferir('arrastar o dedo', (await naGaleria()) === '1 de 2 captura1.png', await naGaleria());
+  await pagina.waitForFunction(() => document.querySelector('.ftl-gallery img').complete);
+  const cabe = () => pagina.$eval('.ftl-gallery img', (i) => { const r = i.getBoundingClientRect(); return r.top >= 0 && r.left >= 0 && r.bottom <= window.innerHeight && r.right <= window.innerWidth && r.height > 200; });
+  conferir('imagem inteira na tela', await cabe());
+  await semEstouro('5-galeria', false);
+  await pagina.keyboard.press('Escape');
+  conferir('Esc fecha e o foco volta para a captura', await pagina.waitForFunction(() => !document.querySelector('.ftl-gallery') && document.activeElement.matches('.ftl-screens button')).then(() => true, () => false));
+  await pagina.click('.ftl-screens button');
+  await pagina.waitForSelector('.ftl-gallery[open]');
+  await pagina.mouse.click(200, 600);
+  conferir('clicar fora fecha', (await naGaleria()) === 'fechada');
+  await clicar('PC', '.ftl-screens-head');
+  await pagina.click('.ftl-screens button');
+  await pagina.waitForSelector('.ftl-gallery[open]');
+  conferir('uma captura só não tem setas', (await naGaleria()) === '1 de 1 logo.png' && !(await pagina.$('.ftl-gallery-next')));
+  await pagina.click('.ftl-gallery-top button');
+  await pagina.waitForFunction(() => !document.querySelector('.ftl-gallery'));
+
   const ficha = await texto('.ftl-app-info');
   conferir('ficha com a versão de cada arquivo', ficha.includes('Versão 1.8.0 · 31,5 MB') && ficha.includes('Versão 1.7.1 · 64 bits · 85,3 MB') && !ficha.includes('MiB'), ficha);
   await semEstouro('2-app');
@@ -142,6 +178,7 @@ const roteiro = async () => {
   await semEstouro('3-baixar', false);
   await pagina.keyboard.press('Escape');
   await pagina.waitForFunction(() => !document.querySelector('dialog'));
+  conferir('foco volta para o botão Baixar', await pagina.evaluate(() => document.activeElement.matches('.ftl-app-intro button.ftl-button')));
   await pagina.click('.ftl-app-intro button.ftl-button');
   await pagina.waitForSelector('dialog[open]');
   await pagina.mouse.click(5, 5);
