@@ -1,23 +1,13 @@
-const DESENHOS = {
-  limpo: <><path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z" /><path d="M8.3 12l2.6 2.6 4.8-5" /></>,
-  acusado: <><path d="M12 3L22 20.5H2z" /><path d="M12 9.5v5M12 17.2v.6" /></>,
-};
-
-function Selo({ estado, children }) {
-  return (
-    <span className={`ftl-seal is-${estado}`}>
-      {DESENHOS[estado] && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">{DESENHOS[estado]}</svg>}
-      <span>{children}</span>
-    </span>
-  );
-}
+import Selo from './Selo';
 
 // Resultado do VirusTotal de cada arquivo (veja analiseDe em plataformas.js).
 // detalhes: também a lista com a data e o relatório de cada arquivo, na página do aplicativo.
 function SeloVirusTotal({ downloads = [], detalhes }) {
-  const limpos = downloads.filter(({ analise }) => analise?.estado === 'limpo');
-  const acusados = downloads.filter(({ analise }) => analise?.estado === 'acusado');
-  if (!limpos.length && !acusados.length) return null;
+  const limpos = downloads.filter(({ analise, suspenso }) => !suspenso && analise?.estado === 'limpo');
+  const acusados = downloads.filter(({ analise, suspenso }) => !suspenso && analise?.estado === 'acusado');
+  // O arquivo suspenso não ganha selo, mas o relatório dele continua na lista
+  const temLista = detalhes && downloads.some(({ analise }) => analise);
+  if (!limpos.length && !acusados.length && !temLista) return null;
 
   return (
     <div className="ftl-verified">
@@ -27,7 +17,7 @@ function SeloVirusTotal({ downloads = [], detalhes }) {
         </Selo>
       )}
       {acusados.map(({ formato, nome, analise }) => <Selo key={formato} estado="acusado">{nome}: {analise.texto}</Selo>)}
-      {detalhes && (
+      {temLista && (
         <details>
           <summary>Ver relatórios</summary>
           <ul>

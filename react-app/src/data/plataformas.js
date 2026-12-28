@@ -40,6 +40,8 @@ export function downloadsDe(app) {
         ...info,
         formato,
         url: linkSeguro(url),
+        // Bloqueado pelo painel: o link gravado já não funciona
+        suspenso: app.bloqueados?.[formato],
         analise: analiseDe(app.virustotal?.[formato], app.pc?.[formato]?.sha256),
         dados: [versao && `Versão ${versao}`, ARQUITETURAS[arquitetura], megas(tamanho)].filter(Boolean).join(' · '),
       };

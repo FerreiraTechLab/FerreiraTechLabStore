@@ -700,6 +700,30 @@ body {
   color: #4d3500;
 }
 
+.ftl-seal.is-suspenso {
+  background: #fbdcd8;
+  color: #7a1c12;
+}
+
+.ftl-suspended {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ftl-store-body .ftl-verified + .ftl-suspended {
+  margin-top: -0.4rem;
+}
+
+.ftl-intro .ftl-suspended {
+  margin-top: 0.8rem;
+}
+
+.ftl-intro .ftl-suspended p {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
 .ftl-seal.is-pendente {
   padding-left: 0.65rem;
 }
@@ -843,11 +867,32 @@ body {
   font-weight: 700;
 }
 
-.ftl-download:hover,
-.ftl-download:hover strong,
-.ftl-download:hover span:last-child {
+a.ftl-download:hover,
+a.ftl-download:hover strong,
+a.ftl-download:hover span:last-child {
   background: var(--ftl-ink);
   color: #fff;
+}
+
+.ftl-download.is-suspenso {
+  border-color: var(--ftl-line);
+  background: none;
+}
+
+.ftl-download.is-suspenso strong {
+  color: var(--ftl-muted);
+}
+
+.ftl-download.is-suspenso .ftl-scan {
+  justify-self: start;
+  padding: 0 0.4rem;
+  background: #fbdcd8;
+  color: #7a1c12;
+  font-weight: 700;
+}
+
+.ftl-download.is-suspenso span {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 480px) {

@@ -4,6 +4,7 @@ import Atualizacao from './Atualizacao';
 import Baixar from './Baixar';
 import SeloVirusTotal from './SeloVirusTotal';
 import Sistemas from './Sistemas';
+import Suspensos from './Suspensos';
 import Telas from './Telas';
 
 const List = ({ title, items }) =>
@@ -38,6 +39,7 @@ function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downlo
             </p>
           )}
           <SeloVirusTotal downloads={downloads} detalhes />
+          <Suspensos downloads={downloads} motivos />
           {summary && <p>{summary}</p>}
           <Sistemas sistemas={sistemas} />
           <Atualizacao atualizacao={atualizacao} completa />

@@ -248,6 +248,25 @@ const roteiro = async () => {
   conferir('com um antivírus acusando mostra o alerta e o relatório', (await linhas()) === 'is-acusado RPM 1 de 61 antivírus acusou, em 17/12/2025. Relatório ↗ aaaa', await linhas());
   await abrir('/project/parcial', 'Parcial');
   conferir('sem resultado, ou com o de outro arquivo, diz que falta', (await linhas()) === 'is-limpo APK Nenhum de 61 antivírus acusou, em 17/12/2025. Relatório ↗ bbbb|is-pendente DEB Ainda sem análise. |is-pendente RPM Ainda sem análise. ', await linhas());
+  // Downloads bloqueados pelo painel
+  const bloqueio = { motivo: 'Dois antivírus acusaram este arquivo.', quando: 1766000000000 };
+  await gravar('suspenso', { ...comum, nome: 'Suspenso', versao: '1', sistemas: ['android', 'windows'], apkUrl: 'https://x.dev/s.apk', screenshotsUrls: [], telasPcUrls: [], pc: { exe: pc('exe', '1', 1) }, virustotal: { apk: vt('b'), exe: vt('a', 2) }, bloqueados: { exe: bloqueio } });
+  await gravar('parado', { ...comum, nome: 'Parado', versao: '1', apkUrl: 'https://x.dev/t.apk', screenshotsUrls: [], bloqueados: { apk: bloqueio } });
+  await pagina.setUserAgent(AGENTES.windows);
+  await loja(8);
+  const selosDe = (nome) => pagina.evaluate((n) => [...[...document.querySelectorAll('.ftl-store-card')].find((c) => c.querySelector('h3').textContent === n).querySelectorAll('.ftl-seal')].map((s) => s.innerText).join('|'), nome);
+  conferir('cartão diz o que está suspenso', (await selosDe('Suspenso')) === 'Verificado pelo VirusTotal: APK|EXE: download suspenso', await selosDe('Suspenso'));
+  const parado = await noCartao('Parado');
+  conferir('tudo suspenso: sem botão de baixar', parado.acao === 'Detalhes' && (await selosDe('Parado')) === 'APK: download suspenso', JSON.stringify(parado));
+  await abrir('/project/suspenso', 'Suspenso');
+  conferir('página mostra o motivo e mantém o relatório', (await texto('.ftl-suspended')).includes(bloqueio.motivo) && (await linhas()).includes('is-acusado EXE 2 de 61'), await texto('.ftl-app-intro'));
+  await semEstouro('6-suspenso');
+  await pagina.click('.ftl-app-intro button.ftl-button');
+  await pagina.waitForSelector('dialog[open]');
+  conferir('arquivo suspenso não tem link na janela', (await pagina.$$eval('dialog a', (a) => a.map((i) => i.href).join())) === 'https://x.dev/s.apk' && (await texto('dialog .is-suspenso')).includes('Download suspenso') && !(await pagina.content()).includes('app.exe'), await texto('dialog'));
+  await semEstouro('7-baixar-suspenso', false);
+  await abrir('/project/parado', 'Parado');
+  conferir('página sem nada para baixar', !(await texto('.ftl-app-intro .ftl-buttons')).includes('Baixar') && !(await pagina.content()).includes('t.apk'), await texto('.ftl-app-intro'));
   // Resultado de um arquivo que não é o que está na loja
   await gravar('trocado', { ...comum, nome: 'Trocado', versao: '1', sistemas: ['linux'], screenshotsUrls: [], telasPcUrls: [], pc: { deb: pc('deb', '1', 1) }, virustotal: { deb: vt('c') } });
   await abrir('/project/trocado', 'Trocado');

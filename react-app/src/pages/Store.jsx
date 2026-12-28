@@ -6,6 +6,7 @@ import IconeSistema from '../components/IconeSistema';
 import Phones from '../components/Phones';
 import SeloVirusTotal from '../components/SeloVirusTotal';
 import Sistemas from '../components/Sistemas';
+import Suspensos from '../components/Suspensos';
 import { SISTEMAS } from '../data/plataformas';
 import useStoreApps from '../data/useStoreApps';
 
@@ -25,6 +26,7 @@ function StoreCard({ app }) {
           </div>
         </div>
         <SeloVirusTotal downloads={app.downloads} />
+        <Suspensos downloads={app.downloads} />
         <p>{app.summary}</p>
         <Sistemas sistemas={app.sistemas} />
         <Atualizacao atualizacao={app.atualizacao} />

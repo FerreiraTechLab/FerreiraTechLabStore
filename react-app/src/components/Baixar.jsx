@@ -34,12 +34,21 @@ function Escolha({ nome, downloads, fechar }) {
             <ul>
               {downloads.filter((item) => item.sistema === sistema).map((item) => (
                 <li key={item.formato}>
-                  <a className="ftl-download" href={item.url} target="_blank" rel="noopener noreferrer" onClick={fechar}>
-                    <strong>{item.nome}</strong>
-                    <span>{item.dados}</span>
-                    {item.analise && <span className={`ftl-scan is-${item.analise.estado}`}>VirusTotal: {item.analise.texto}</span>}
-                    <span>{item.ajuda}</span>
-                  </a>
+                  {item.suspenso ? (
+                    <div className="ftl-download is-suspenso">
+                      <strong>{item.nome}</strong>
+                      <span>{item.dados}</span>
+                      <span className="ftl-scan">Download suspenso</span>
+                      {item.suspenso.motivo && <span>{item.suspenso.motivo}</span>}
+                    </div>
+                  ) : (
+                    <a className="ftl-download" href={item.url} target="_blank" rel="noopener noreferrer" onClick={fechar}>
+                      <strong>{item.nome}</strong>
+                      <span>{item.dados}</span>
+                      {item.analise && <span className={`ftl-scan is-${item.analise.estado}`}>VirusTotal: {item.analise.texto}</span>}
+                      <span>{item.ajuda}</span>
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -55,7 +64,7 @@ function Escolha({ nome, downloads, fechar }) {
 function Baixar({ nome, downloads }) {
   const [aberto, setAberto] = useState(false);
   const deQual = <span className="visually-hidden">: {nome}</span>;
-  if (!downloads?.length) return null;
+  if (!downloads?.some(({ suspenso }) => !suspenso)) return null;
   if (downloads.length === 1) {
     return <a className="ftl-button" href={downloads[0].url} target="_blank" rel="noopener noreferrer">Baixar {downloads[0].nome}{deQual}</a>;
   }
