@@ -10,3 +10,14 @@ export function linkSeguro(valor) {
     return undefined;
   }
 }
+
+// De https://github.com/usuario/projeto tira o usuário (ou a organização) e o link do perfil.
+// Mostra onde o código está; não prova que quem enviou o app é o dono do repositório.
+export function donoDoCodigo(repositorio) {
+  const link = linkSeguro(repositorio);
+  if (!link) return null;
+  const { hostname, origin, pathname } = new URL(link);
+  const usuario = /^\/([\w.-]+)\/[^/]/.exec(pathname)?.[1];
+  if (!usuario || !/^(www\.)?(github|gitlab)\.com$/.test(hostname)) return null;
+  return { usuario, link: `${origin}/${usuario}` };
+}

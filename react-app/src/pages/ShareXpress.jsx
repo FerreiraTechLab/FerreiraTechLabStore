@@ -6,6 +6,7 @@ function ShareXpress() {
   return (
     <AppPage
       name="ShareXpress"
+      developer="Weslei Ferreira"
       logo="/assets/img/sharexpress/app-logo.png"
       summary="Compartilha arquivos e textos entre dispositivos e sistemas diferentes."
       repoUrl="https://github.com/wesleiferreira98/ShareXpress"

@@ -635,6 +635,45 @@ body {
   color: #fff;
 }
 
+.ftl-developer {
+  overflow-wrap: anywhere;
+}
+
+.ftl-store-name .ftl-developer {
+  color: var(--ftl-ink);
+}
+
+.ftl-intro .ftl-developer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+}
+
+/* Na tela estreita cada parte fica em uma linha, sem o ponto entre elas. */
+@media (min-width: 641px) {
+  .ftl-intro .ftl-developer span + span::before {
+    content: '· ';
+  }
+}
+
+@media (max-width: 640px) {
+  .ftl-intro .ftl-developer {
+    flex-direction: column;
+    font-size: 1rem;
+  }
+}
+
+.ftl-store-body .ftl-updated {
+  color: var(--ftl-muted);
+}
+
+.ftl-intro .ftl-updated {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+}
+
 .ftl-verified p:first-child {
   display: inline-flex;
   align-items: center;

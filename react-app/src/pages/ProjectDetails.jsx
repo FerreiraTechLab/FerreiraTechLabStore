@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { doc, getDocFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
+import { atualizacaoDe } from '../data/atualizacao';
 import { linkSeguro } from '../data/linkSeguro';
 import { listarPermissoes } from '../data/permissoes';
 import { downloadsDe, sistemasDe, virustotalDe } from '../data/plataformas';
@@ -93,6 +94,8 @@ function ProjectDetails() {
   return (
     <AppPage
       name={app.nome}
+      developer={app.userNome}
+      atualizacao={atualizacaoDe(app)}
       logo={app.logoUrl || '/assets/img/logo.png'}
       summary={app.descricaoCurta}
       sistemas={sistemasDe(app)}

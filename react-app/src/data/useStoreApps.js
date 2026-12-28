@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { collection, getDocsFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import { apps as localApps } from './projects';
+import { atualizacaoDe } from './atualizacao';
 import { downloadsDe, sistemasDe, virustotalDe } from './plataformas';
 
 const corrigirTexto = (texto) => texto?.replace(/\butilitario\b/gi, 'Utilitário');
@@ -28,6 +29,8 @@ function useStoreApps() {
               screenshot: data.screenshotsUrls?.[0] || local?.screenshot || data.telasPcUrls?.[0],
               // Sem tela de celular, a capa é uma captura do computador, que é deitada
               wide: !data.screenshotsUrls?.length && !local?.screenshot && data.telasPcUrls?.length > 0,
+              developer: data.userNome,
+              atualizacao: atualizacaoDe(data),
               category: corrigirTexto(data.categoria) || 'Outros',
               summary: corrigirTexto(data.descricaoCurta),
               sistemas: sistemasDe(data),

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { donoDoCodigo } from '../data/linkSeguro';
+import Atualizacao from './Atualizacao';
 import Baixar from './Baixar';
 import SeloVirusTotal from './SeloVirusTotal';
 import Sistemas from './Sistemas';
@@ -18,7 +20,8 @@ const List = ({ title, items }) =>
 
 // Página de um aplicativo. Só mostra os blocos que têm conteúdo.
 // facts: [rótulo, valor]; screenshots (celular) e pcScreenshots: { src, alt }; downloads: veja plataformas.js.
-function AppPage({ name, logo, summary, sistemas, downloads = [], verificado, repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
+function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downloads = [], verificado, repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
+  const dono = donoDoCodigo(repoUrl);
   const knownFacts = facts.filter(([, value]) => value);
 
   return (
@@ -28,9 +31,16 @@ function AppPage({ name, logo, summary, sistemas, downloads = [], verificado, re
         <div>
           <p className="ftl-byline"><Link to="/store">← Loja</Link></p>
           <h1>{name}</h1>
+          {(developer || dono) && (
+            <p className="ftl-developer">
+              {developer && <span>por <strong>{developer}</strong></span>}
+              {dono && <span>código de <a href={dono.link} target="_blank" rel="noopener noreferrer">{dono.usuario}&nbsp;↗</a></span>}
+            </p>
+          )}
           <SeloVirusTotal verificado={verificado} detalhes />
           {summary && <p>{summary}</p>}
           <Sistemas sistemas={sistemas} />
+          <Atualizacao atualizacao={atualizacao} completa />
           {(downloads.length > 0 || repoUrl) && (
             <div className="ftl-buttons">
               <Baixar nome={name} downloads={downloads} />

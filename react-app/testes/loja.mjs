@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { haQuantoTempo } from '../src/data/atualizacao.js';
 
 const PORTA = 4196;
 const SITE = `http://localhost:${PORTA}`;
@@ -39,6 +40,7 @@ pagina.on('pageerror', (error) => errosDePagina.push(error.message));
 const paraFirestore = (valor) => {
   if (Array.isArray(valor)) return { arrayValue: { values: valor.map(paraFirestore) } };
   if (valor === null) return { nullValue: null };
+  if (valor instanceof Date) return { timestampValue: valor.toISOString() };
   if (typeof valor === 'object') return { mapValue: { fields: campos(valor) } };
   return typeof valor === 'number' ? { doubleValue: valor } : { stringValue: valor };
 };
@@ -83,7 +85,9 @@ const roteiro = async () => {
   await pagina.setViewport({ width: 1280, height: 900 });
   await pagina.setUserAgent(AGENTES.windows);
   const img = (nome) => `${SITE}/assets/img/${nome}`;
-  const comum = { descricaoCurta: 'Uma frase sobre o aplicativo', categoria: 'Utilitários', logoUrl: img('pdfshield/captura1.jpg'), funcionalidades: ['Uma coisa'], requisitos: ['Internet'], changelog: ['Mudou'], licenca: 'MIT', repoLink: 'https://github.com/teste/projeto' };
+  const comum = { descricaoCurta: 'Uma frase sobre o aplicativo', categoria: 'Utilitários', logoUrl: img('pdfshield/captura1.jpg'), funcionalidades: ['Uma coisa'], requisitos: ['Internet'], changelog: ['Mudou'], licenca: 'MIT', userNome: 'Dev de Teste', repoLink: 'https://github.com/teste/projeto' };
+  const DIA = 24 * 60 * 60 * 1000;
+  const ha = (dias) => new Date(Date.now() - dias * DIA - 60_000);
 
   // Loja como é hoje: só Android, dados antigos, sem "sistemas"
   await gravar('antigo', { ...comum, nome: 'ShareXpress', versao: '1.8', tamanhoDownload: 10.2, tamanhoInstalado: 20, arquiteturaSuportada: ['armeabi-v7a'], apkUrl: 'https://x.dev/a.apk', screenshotsUrls: [img('sharexpress/captura1.png')] });
@@ -97,15 +101,20 @@ const roteiro = async () => {
   // Loja multiplataforma
   const pc = (formato, versao, tamanho, arquitetura = 'x86_64') => ({ url: `https://x.dev/app.${formato}`, versao, tamanho, arquitetura, sha256: 'a'.repeat(64) });
   const vt = (letra, acusaram = 0) => ({ sha256: letra.repeat(64), acusaram, total: 61, quando: 1766000000000 });
-  await gravar('multi', { ...comum, virustotal: { apk: vt('b'), appimage: vt('a'), deb: vt('a'), exe: vt('a') }, nome: 'Multi App', versao: '1.8.0', tamanhoDownload: 31.52, arquiteturaSuportada: ['Todas'], sistemas: ['android', 'linux', 'windows'], apkUrl: 'https://x.dev/app.apk', screenshotsUrls: [img('sharexpress/captura1.png'), img('sharexpress/captura2.png')], telasPcUrls: [img('logo.png')], pc: { appimage: pc('appimage', '1.7.0', 224), deb: pc('deb', '1.7.1', 85.25), exe: pc('exe', '1.7', 90) } });
-  await gravar('rpm', { ...comum, virustotal: { rpm: vt('a', 1) }, nome: 'So Linux', categoria: 'Jogos', versao: '3.2.1', tamanhoDownload: 12, sistemas: ['linux'], apkUrl: null, screenshotsUrls: [], telasPcUrls: [img('logo.png')], pc: { rpm: pc('rpm', '3.2.1', 12, 'arm64') } });
-  await gravar('ruim', { ...comum, nome: 'Link Ruim', versao: '1', sistemas: ['windows'], apkUrl: 'https://x.dev/escondido.apk', screenshotsUrls: [], telasPcUrls: [], pc: { exe: { ...pc('exe', '1', 1), url: 'javascript:alert(1)' } } });
+  await gravar('multi', { ...comum, publicadoEm: ha(400), atualizadoEm: ha(3), virustotal: { apk: vt('b'), appimage: vt('a'), deb: vt('a'), exe: vt('a') }, nome: 'Multi App', versao: '1.8.0', tamanhoDownload: 31.52, arquiteturaSuportada: ['Todas'], sistemas: ['android', 'linux', 'windows'], apkUrl: 'https://x.dev/app.apk', screenshotsUrls: [img('sharexpress/captura1.png'), img('sharexpress/captura2.png')], telasPcUrls: [img('logo.png')], pc: { appimage: pc('appimage', '1.7.0', 224), deb: pc('deb', '1.7.1', 85.25), exe: pc('exe', '1.7', 90) } });
+  await gravar('rpm', { ...comum, publicadoEm: ha(65), atualizadoEm: ha(65), virustotal: { rpm: vt('a', 1) }, nome: 'So Linux', categoria: 'Jogos', versao: '3.2.1', tamanhoDownload: 12, sistemas: ['linux'], apkUrl: null, screenshotsUrls: [], telasPcUrls: [img('logo.png')], pc: { rpm: pc('rpm', '3.2.1', 12, 'arm64') } });
+  await gravar('ruim', { ...comum, userNome: null, repoLink: 'https://golpe.dev/teste/projeto', nome: 'Link Ruim', versao: '1', sistemas: ['windows'], apkUrl: 'https://x.dev/escondido.apk', screenshotsUrls: [], telasPcUrls: [], pc: { exe: { ...pc('exe', '1', 1), url: 'javascript:alert(1)' } } });
   await loja(4);
   const multi = await noCartao('Multi App');
   conferir('cartão mostra os sistemas', multi.sistemas === 'Android,Linux,Windows' && multi.acao === 'Baixar', JSON.stringify(multi));
   const comSelo = () => pagina.$$eval('.ftl-store-card', (itens) => itens.filter((c) => c.querySelector('.ftl-verified')).map((c) => [...c.querySelectorAll('.ftl-store-name h3, .ftl-verified, .ftl-verified + p')].map((i) => i.innerText.trim()).join('|')).join());
   conferir('selo só com todos os arquivos limpos, entre o nome e a descrição', (await comSelo()) === 'Multi App|Verificado pelo VirusTotal|Uma frase sobre o aplicativo', await comSelo());
+  conferir('cartão mostra o dev e a atualização', multi.texto.replace(/\s*\n\s*/g, '|').startsWith('Multi App|por Dev de Teste|Utilitários|Verificado') && multi.texto.includes('Atualizado há 3 dias'), multi.texto);
   const soLinux = await noCartao('So Linux');
+  conferir('app que nunca mudou diz "Publicado"', soLinux.texto.includes('Publicado há 2 meses'), soLinux.texto);
+  const HORA = 3_600_000;
+  const tempos = [30_000, 60_000, HORA, 23 * HORA, DIA, 29 * DIA, 30 * DIA, 364 * DIA, 365 * DIA, 800 * DIA, -HORA].map((ms) => haQuantoTempo(new Date(0), ms)).join();
+  conferir('tempo por extenso', tempos === 'agora mesmo,há 1 minuto,há 1 hora,há 23 horas,há 1 dia,há 29 dias,há 1 mês,há 12 meses,há 1 ano,há 2 anos,agora mesmo', tempos);
   conferir('um arquivo de PC baixa direto', soLinux.acao === 'Baixar RPM' && soLinux.link === 'https://x.dev/app.rpm', JSON.stringify(soLinux));
   const ruim = await noCartao('Link Ruim');
   conferir('link perigoso e APK de sistema desmarcado não aparecem', ruim.acao === 'Detalhes', JSON.stringify(ruim));
@@ -124,9 +133,13 @@ const roteiro = async () => {
 
   // Página do aplicativo e capturas
   await abrir('/project/multi', 'Multi App');
+  const autoria = await pagina.$eval('.ftl-app-intro h1 + .ftl-developer', (p) => `${p.textContent} ${p.querySelector('a').href}`).catch(() => '');
+  conferir('página mostra o dev e o dono do código', autoria === 'por Dev de Testecódigo de teste\u00a0↗ https://github.com/teste', autoria);
+  const atualizado = await texto('.ftl-app-intro .ftl-updated');
+  conferir('página mostra há quanto tempo e a data', /^Atualizado há 3 dias, em \d+ de \S+ de \d{4}$/.test(atualizado), atualizado);
   const selo = await texto('.ftl-app-intro .ftl-verified');
   conferir('página mostra a data e os relatórios', selo.includes('Nenhum antivírus acusou na análise de 17 de dezembro de 2025. Relatório: APK ↗, AppImage ↗, DEB ↗, EXE ↗') && (await pagina.$eval('.ftl-verified a', (a) => a.href)) === `https://www.virustotal.com/gui/file/${'b'.repeat(64)}`, selo);
-  conferir('selo entre o nome e a descrição', await pagina.evaluate(() => { const s = document.querySelector('.ftl-app-intro .ftl-verified'); return s.previousElementSibling.tagName === 'H1' && s.nextElementSibling.innerText === 'Uma frase sobre o aplicativo'; }));
+  conferir('selo entre o nome e a descrição', await pagina.evaluate(() => { const s = document.querySelector('.ftl-app-intro .ftl-verified'); return s.previousElementSibling.matches('.ftl-developer') && s.nextElementSibling.innerText === 'Uma frase sobre o aplicativo'; }));
   const telas = () => pagina.$$eval('.ftl-screens img', (itens) => itens.map((item) => item.src.split('/').pop()).join());
   conferir('no computador começa pelas telas do PC', (await telas()) === 'logo.png', await telas());
   // Uma captura pequena (300 x 200) e uma grande (1920 x 1080), no lugar da que está na página
@@ -219,6 +232,7 @@ const roteiro = async () => {
   await abrir('/project/trocado', 'Trocado');
   conferir('resultado de outro arquivo não vale', !(await pagina.$('.ftl-verified')));
   await abrir('/project/ruim', 'Link Ruim');
+  conferir('sem dados não mostra autoria nem data', !(await pagina.$('.ftl-developer, .ftl-updated')));
   conferir('sem arquivo válido avisa', (await texto('.ftl-app-intro')).includes('O download ainda não está disponível.'));
   await abrir('/sharexpress', 'ShareXpress');
   conferir('página do ShareXpress continua igual', (await pagina.$$('.ftl-screens img')).length === 5 && (await texto('main')).includes('O APK está na loja.'));

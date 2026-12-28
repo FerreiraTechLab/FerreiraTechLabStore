@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Atualizacao from '../components/Atualizacao';
 import Baixar from '../components/Baixar';
 import IconeSistema from '../components/IconeSistema';
 import Phones from '../components/Phones';
@@ -19,12 +20,14 @@ function StoreCard({ app }) {
           <img src={app.logo || '/assets/img/logo.png'} alt="" loading="lazy" />
           <div>
             <h3>{app.name}</h3>
+            {app.developer && <p className="ftl-developer">por {app.developer}</p>}
             <p>{app.category}</p>
           </div>
         </div>
         <SeloVirusTotal verificado={app.verificado} />
         <p>{app.summary}</p>
         <Sistemas sistemas={app.sistemas} />
+        <Atualizacao atualizacao={app.atualizacao} />
         {app.to ? (
           <div className="ftl-buttons">
             <Baixar nome={app.name} downloads={app.downloads} />
