@@ -1003,9 +1003,15 @@ html:has(.ftl-gallery[open]) {
   object-fit: contain;
 }
 
+/* Janelas de programa têm qualquer tamanho: diminui as grandes, mas não estica as pequenas */
+.ftl-screens.is-pc {
+  align-items: flex-start;
+}
+
 .ftl-screens.is-pc img {
-  width: min(80vw, 700px);
+  max-width: min(80vw, 700px);
   height: auto;
+  max-height: 440px;
 }
 
 .ftl-screens:focus-visible {

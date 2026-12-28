@@ -122,6 +122,17 @@ const roteiro = async () => {
   await abrir('/project/multi', 'Multi App');
   const telas = () => pagina.$$eval('.ftl-screens img', (itens) => itens.map((item) => item.src.split('/').pop()).join());
   conferir('no computador começa pelas telas do PC', (await telas()) === 'logo.png', await telas());
+  // Uma captura pequena (300 x 200) e uma grande (1920 x 1080), no lugar da que está na página
+  const medir = (largura, altura) => pagina.$eval('.ftl-screens img', async (img, l, a) => {
+    const antes = img.src;
+    img.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${l}" height="${a}"/>`)}`;
+    await img.decode();
+    const medida = `${img.clientWidth}x${img.clientHeight}`;
+    img.src = antes;
+    return medida;
+  }, largura, altura);
+  const medidas = [await medir(300, 200), await medir(1920, 1080)];
+  conferir('captura de PC pequena não estica e a grande diminui', medidas[0] === '300x200' && /^69[89]x39\d$/.test(medidas[1]), medidas.join());
   await clicar('Celular', '.ftl-screens-head');
   conferir('troca para as telas do celular', (await telas()) === 'captura1.png,captura2.png' && (await pagina.$eval('.ftl-screens-head [aria-pressed=true]', (b) => b.innerText)) === 'Celular');
   // Galeria
