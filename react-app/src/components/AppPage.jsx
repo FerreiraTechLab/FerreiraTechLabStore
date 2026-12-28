@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import Baixar from './Baixar';
+import Sistemas from './Sistemas';
+import Telas from './Telas';
 
 const List = ({ title, items }) =>
   items?.length > 0 && (
@@ -13,8 +16,8 @@ const List = ({ title, items }) =>
   );
 
 // Página de um aplicativo. Só mostra os blocos que têm conteúdo.
-// facts: [rótulo, valor]; screenshots: { src, alt }.
-function AppPage({ name, logo, summary, downloadUrl, repoUrl, notice, screenshots = [], features, requirements, permissions, changelog, facts = [] }) {
+// facts: [rótulo, valor]; screenshots (celular) e pcScreenshots: { src, alt }; downloads: veja plataformas.js.
+function AppPage({ name, logo, summary, sistemas, downloads = [], repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
   const knownFacts = facts.filter(([, value]) => value);
 
   return (
@@ -25,32 +28,20 @@ function AppPage({ name, logo, summary, downloadUrl, repoUrl, notice, screenshot
           <p className="ftl-byline"><Link to="/store">← Loja</Link></p>
           <h1>{name}</h1>
           {summary && <p>{summary}</p>}
-          {(downloadUrl || repoUrl) && (
+          <Sistemas sistemas={sistemas} />
+          {(downloads.length > 0 || repoUrl) && (
             <div className="ftl-buttons">
-              {downloadUrl && (
-                <a className="ftl-button" href={downloadUrl} target="_blank" rel="noopener noreferrer">Baixar APK</a>
-              )}
+              <Baixar nome={name} downloads={downloads} />
               {repoUrl && (
                 <a className="ftl-button ftl-button-quiet" href={repoUrl} target="_blank" rel="noopener noreferrer">Ver código ↗</a>
               )}
             </div>
           )}
-          {!downloadUrl && notice && <p className="ftl-notice">{notice}</p>}
+          {!downloads.length && notice && <p className="ftl-notice">{notice}</p>}
         </div>
       </header>
 
-      {screenshots.length > 0 && (
-        <section className="ftl-section">
-          <h2>Telas</h2>
-          <div className="ftl-screens" role="region" aria-label={`Telas do ${name}`} tabIndex={0}>
-            {screenshots.map(({ src, alt }) => (
-              <a key={src} href={src} target="_blank" rel="noopener noreferrer">
-                <img src={src} alt={alt} />
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
+      <Telas nome={name} celular={screenshots} pc={pcScreenshots} />
 
       <div className="ftl-section ftl-app-info">
         <List title="O que faz" items={features} />

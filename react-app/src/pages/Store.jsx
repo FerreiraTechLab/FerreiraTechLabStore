@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Baixar from '../components/Baixar';
+import IconeSistema from '../components/IconeSistema';
 import Phones from '../components/Phones';
+import Sistemas from '../components/Sistemas';
+import { SISTEMAS } from '../data/plataformas';
 import useStoreApps from '../data/useStoreApps';
 
 function StoreCard({ app }) {
   return (
     <li className="ftl-store-card">
-      <div className={`ftl-store-media${app.screenshot ? '' : ' is-logo'}`}>
+      <div className={`ftl-store-media${app.screenshot ? '' : ' is-logo'}${app.wide ? ' is-pc' : ''}`}>
         <img src={app.screenshot || app.logo || '/assets/img/logo.png'} alt="" loading="lazy" />
       </div>
       <div className="ftl-store-body">
@@ -18,13 +22,10 @@ function StoreCard({ app }) {
           </div>
         </div>
         <p>{app.summary}</p>
+        <Sistemas sistemas={app.sistemas} />
         {app.to ? (
           <div className="ftl-buttons">
-            {app.downloadUrl && (
-              <a className="ftl-button" href={app.downloadUrl} target="_blank" rel="noopener noreferrer">
-                Baixar APK<span className="visually-hidden">: {app.name}</span>
-              </a>
-            )}
+            <Baixar nome={app.name} downloads={app.downloads} />
             <Link className="ftl-button ftl-button-quiet" to={app.to}>
               Detalhes<span className="visually-hidden">: {app.name}</span>
             </Link>
@@ -37,30 +38,43 @@ function StoreCard({ app }) {
   );
 }
 
+// opcoes: [valor, rótulo]
+function Filtro({ rotulo, opcoes, valor, mudar, icones }) {
+  return (
+    <div className="ftl-filters" role="group" aria-label={`Filtrar por ${rotulo}`}>
+      {opcoes.map(([chave, nome]) => (
+        <button key={chave} type="button" aria-pressed={chave === valor} onClick={() => mudar(chave)}>
+          {icones && chave !== 'Todos' && <IconeSistema sistema={chave} />}{nome}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Store() {
   const { apps, status } = useStoreApps();
   const [category, setCategory] = useState('Todos');
   const categories = ['Todos', ...new Set(apps.map((app) => app.category))];
-  const visible = apps.filter((app) => category === 'Todos' || app.category === category);
+  const [sistema, setSistema] = useState('Todos');
+  const sistemas = SISTEMAS.filter(([chave]) => apps.some((app) => app.sistemas?.includes(chave)));
+  const visible = apps.filter((app) =>
+    (category === 'Todos' || app.category === category) && (sistema === 'Todos' || app.sistemas?.includes(sistema)));
 
   return (
     <main className="ftl-page ftl-wrap">
       <header className="ftl-intro ftl-intro-store ftl-intro-phones">
         <div>
           <h1>Loja de aplicativos</h1>
-          <p>Aplicativos Android do laboratório, para baixar direto no celular.</p>
+          <p>Aplicativos de código aberto, para baixar direto no seu aparelho.</p>
         </div>
         <Phones />
       </header>
 
       <section className="ftl-section" aria-label="Aplicativos">
-        <div className="ftl-filters" role="group" aria-label="Filtrar por categoria">
-          {categories.map((name) => (
-            <button key={name} type="button" aria-pressed={name === category} onClick={() => setCategory(name)}>
-              {name}
-            </button>
-          ))}
-        </div>
+        {sistemas.length > 1 && (
+          <Filtro rotulo="sistema" opcoes={[['Todos', 'Todos os sistemas'], ...sistemas]} valor={sistema} mudar={setSistema} icones />
+        )}
+        <Filtro rotulo="categoria" opcoes={categories.map((name) => [name, name])} valor={category} mudar={setCategory} />
 
         {status === 'loading' && <p className="ftl-notice" role="status">Carregando aplicativos…</p>}
         {status === 'error' && (
@@ -68,6 +82,8 @@ function Store() {
             Não foi possível carregar todos os aplicativos. Verifique sua conexão e recarregue a página.
           </p>
         )}
+
+        {status === 'ready' && !visible.length && <p className="ftl-notice" role="status">Nenhum aplicativo com esses filtros.</p>}
 
         <ul className="ftl-store">
           {visible.map((app) => <StoreCard key={app.id} app={app} />)}

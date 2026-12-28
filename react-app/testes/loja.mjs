@@ -1,0 +1,183 @@
+// Visita a loja no Chrome com o Firebase simulado: npm run testar
+// Precisa do repositório developersite ao lado, por causa das regras.
+// TELAS=/alguma/pasta guarda imagens das páginas. CHROME muda o navegador usado.
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer-core';
+
+const PORTA = 4196;
+const SITE = `http://localhost:${PORTA}`;
+const DADOS = 'http://127.0.0.1:8080/v1/projects/demo-portal/databases/(default)/documents/';
+const espera = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+const AGENTES = {
+  windows: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36',
+  linux: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36',
+  android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36',
+  iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1',
+};
+
+let certos = 0;
+let total = 0;
+const conferir = (nome, certo, detalhe = '') => {
+  total += 1;
+  if (certo) certos += 1;
+  else console.log(`FALHA  ${nome}`, detalhe);
+};
+
+const vite = spawn('npx', ['vite', '--port', String(PORTA), '--strictPort'], {
+  cwd: fileURLToPath(new URL('..', import.meta.url)), stdio: 'ignore', detached: true,
+  env: { ...process.env, VITE_EMULADOR: '1', VITE_FIREBASE_API_KEY: 'local', VITE_FIREBASE_AUTH_DOMAIN: 'local', VITE_FIREBASE_PROJECT_ID: 'demo-portal' },
+});
+const navegador = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-first-run'] });
+const pagina = await navegador.newPage();
+pagina.setDefaultTimeout(8000);
+const errosDePagina = [];
+pagina.on('pageerror', (error) => errosDePagina.push(error.message));
+
+const paraFirestore = (valor) => {
+  if (Array.isArray(valor)) return { arrayValue: { values: valor.map(paraFirestore) } };
+  if (valor === null) return { nullValue: null };
+  if (typeof valor === 'object') return { mapValue: { fields: campos(valor) } };
+  return typeof valor === 'number' ? { doubleValue: valor } : { stringValue: valor };
+};
+const campos = (objeto) => Object.fromEntries(Object.entries(objeto).map(([chave, valor]) => [chave, paraFirestore(valor)]));
+const gravar = async (id, dados) => {
+  const resposta = await fetch(`${DADOS}apps/${id}`, { method: 'PATCH', headers: { Authorization: 'Bearer owner', 'content-type': 'application/json' }, body: JSON.stringify({ fields: campos(dados) }) });
+  if (!resposta.ok) throw new Error(await resposta.text());
+};
+
+const texto = (seletor) => pagina.$eval(seletor, (item) => item.innerText).catch(() => '');
+const abrir = async (caminho, titulo) => {
+  await pagina.goto(SITE + caminho, { waitUntil: 'load' });
+  await pagina.waitForFunction((t) => document.querySelector('h1')?.textContent === t, {}, titulo);
+};
+const loja = async (quantos) => {
+  await abrir('/store', 'Loja de aplicativos');
+  await pagina.waitForFunction((n) => !document.body.innerText.includes('Carregando') && document.querySelectorAll('.ftl-store-card').length === n, {}, quantos);
+};
+const cartoes = () => pagina.$$eval('.ftl-store-card h3', (itens) => itens.map((item) => item.textContent).sort().join());
+const clicar = async (nome, dentro) => {
+  const item = await pagina.evaluateHandle((n, d) => [...document.querySelectorAll(`${d} button`)].find((b) => b.innerText.trim() === n), nome, dentro);
+  await item.asElement().click();
+};
+const noCartao = (nome) => pagina.evaluate((n) => {
+  const item = [...document.querySelectorAll('.ftl-store-card')].find((c) => c.querySelector('h3').textContent === n);
+  const acao = item.querySelector('.ftl-buttons > :first-child');
+  return { texto: item.innerText, sistemas: [...item.querySelectorAll('.ftl-systems li')].map((li) => li.textContent).join(), acao: acao.childNodes[0].textContent + (acao.childNodes[1]?.nodeType === 3 ? acao.childNodes[1].textContent : ''), link: acao.href };
+}, nome);
+const fotografar = async (nome, inteira = true) => { if (process.env.TELAS) await pagina.screenshot({ path: join(process.env.TELAS, `${nome}.png`), fullPage: inteira }); };
+const semEstouro = async (nome, inteira = true) => {
+  await fotografar(nome, inteira);
+  await pagina.setViewport({ width: 360, height: 740 });
+  await espera(200);
+  const largura = await pagina.evaluate(() => document.documentElement.scrollWidth);
+  conferir(`cabe em 360 px: ${nome}`, largura <= 360, largura);
+  await fotografar(`${nome}-360`, inteira);
+  await pagina.setViewport({ width: 1280, height: 900 });
+};
+
+const roteiro = async () => {
+  for (let i = 0; i < 40 && !(await fetch(SITE).catch(() => null)); i += 1) await espera(150);
+  await pagina.setViewport({ width: 1280, height: 900 });
+  await pagina.setUserAgent(AGENTES.windows);
+  const img = (nome) => `${SITE}/assets/img/${nome}`;
+  const comum = { descricaoCurta: 'Uma frase sobre o aplicativo', categoria: 'Utilitários', logoUrl: img('pdfshield/captura1.jpg'), funcionalidades: ['Uma coisa'], requisitos: ['Internet'], changelog: ['Mudou'], licenca: 'MIT', repoLink: 'https://github.com/teste/projeto' };
+
+  // Loja como é hoje: só Android, dados antigos, sem "sistemas"
+  await gravar('antigo', { ...comum, nome: 'ShareXpress', versao: '1.8', tamanhoDownload: 10.2, tamanhoInstalado: 20, arquiteturaSuportada: ['armeabi-v7a'], apkUrl: 'https://x.dev/a.apk', screenshotsUrls: [img('sharexpress/captura1.png')] });
+  await loja(1);
+  conferir('só Android: sem filtro de sistema', (await pagina.$$('.ftl-filters')).length === 1);
+  const antigo = await noCartao('ShareXpress');
+  conferir('só Android: baixa o APK direto', antigo.acao === 'Baixar APK' && antigo.link === 'https://x.dev/a.apk' && antigo.sistemas === 'Android', JSON.stringify(antigo));
+  await abrir('/project/antigo', 'ShareXpress');
+  conferir('só Android: ficha de sempre e sem seletor', /Versão\s+1\.8/.test(await texto('.ftl-app-info')) && (await texto('.ftl-app-info')).includes('~10.2 MiB') && (await texto('.ftl-app-info')).includes('~20 MiB') && !(await pagina.$('.ftl-screens-head .ftl-filters')) && Boolean(await pagina.$('.ftl-screens img')));
+
+  // Loja multiplataforma
+  const pc = (formato, versao, tamanho, arquitetura = 'x86_64') => ({ url: `https://x.dev/app.${formato}`, versao, tamanho, arquitetura, sha256: 'a'.repeat(64) });
+  await gravar('multi', { ...comum, nome: 'Multi App', versao: '1.8.0', tamanhoDownload: 31.52, arquiteturaSuportada: ['Todas'], sistemas: ['android', 'linux', 'windows'], apkUrl: 'https://x.dev/app.apk', screenshotsUrls: [img('sharexpress/captura1.png'), img('sharexpress/captura2.png')], telasPcUrls: [img('logo.png')], pc: { appimage: pc('appimage', '1.7.0', 224), deb: pc('deb', '1.7.1', 85.25), exe: pc('exe', '1.7', 90) } });
+  await gravar('rpm', { ...comum, nome: 'So Linux', categoria: 'Jogos', versao: '3.2.1', tamanhoDownload: 12, sistemas: ['linux'], apkUrl: null, screenshotsUrls: [], telasPcUrls: [img('logo.png')], pc: { rpm: pc('rpm', '3.2.1', 12, 'arm64') } });
+  await gravar('ruim', { ...comum, nome: 'Link Ruim', versao: '1', sistemas: ['windows'], apkUrl: 'https://x.dev/escondido.apk', screenshotsUrls: [], telasPcUrls: [], pc: { exe: { ...pc('exe', '1', 1), url: 'javascript:alert(1)' } } });
+  await loja(4);
+  const multi = await noCartao('Multi App');
+  conferir('cartão mostra os sistemas', multi.sistemas === 'Android,Linux,Windows' && multi.acao === 'Baixar', JSON.stringify(multi));
+  const soLinux = await noCartao('So Linux');
+  conferir('um arquivo de PC baixa direto', soLinux.acao === 'Baixar RPM' && soLinux.link === 'https://x.dev/app.rpm', JSON.stringify(soLinux));
+  const ruim = await noCartao('Link Ruim');
+  conferir('link perigoso e APK de sistema desmarcado não aparecem', ruim.acao === 'Detalhes', JSON.stringify(ruim));
+  await semEstouro('1-loja');
+
+  // Filtros
+  await clicar('Linux', '.ftl-filters');
+  conferir('filtra por sistema', (await cartoes()) === 'Multi App,So Linux', await cartoes());
+  await clicar('Jogos', '.ftl-filters');
+  conferir('soma os dois filtros', (await cartoes()) === 'So Linux', await cartoes());
+  await clicar('Android', '.ftl-filters');
+  conferir('avisa quando nada combina', (await cartoes()) === '' && (await texto('main')).includes('Nenhum aplicativo com esses filtros.'));
+  await clicar('Todos os sistemas', '.ftl-filters');
+  await clicar('Todos', '.ftl-filters');
+  conferir('volta a mostrar tudo', (await cartoes()).split(',').length === 4);
+
+  // Página do aplicativo e capturas
+  await abrir('/project/multi', 'Multi App');
+  const telas = () => pagina.$$eval('.ftl-screens img', (itens) => itens.map((item) => item.src.split('/').pop()).join());
+  conferir('no computador começa pelas telas do PC', (await telas()) === 'logo.png', await telas());
+  await clicar('Celular', '.ftl-screens-head');
+  conferir('troca para as telas do celular', (await telas()) === 'captura1.png,captura2.png' && (await pagina.$eval('.ftl-screens-head [aria-pressed=true]', (b) => b.innerText)) === 'Celular');
+  const ficha = await texto('.ftl-app-info');
+  conferir('ficha com a versão de cada arquivo', ficha.includes('Versão 1.8.0 · 31,5 MB') && ficha.includes('Versão 1.7.1 · 64 bits · 85,3 MB') && !ficha.includes('MiB'), ficha);
+  await semEstouro('2-app');
+
+  // Janela para escolher a plataforma
+  await pagina.click('.ftl-app-intro button.ftl-button');
+  await pagina.waitForSelector('dialog[open]');
+  const ordem = () => pagina.$$eval('dialog h3', (itens) => itens.map((item) => item.innerText.replace(/\s+/g, ' ')).join());
+  conferir('Windows vem primeiro no Windows', (await ordem()) === 'Windows Seu sistema,Android,Linux', await ordem());
+  const links = await pagina.$$eval('dialog a', (itens) => itens.map((item) => item.href.split('/').pop()).join());
+  conferir('todos os arquivos na janela', links === 'app.exe,app.apk,app.appimage,app.deb', links);
+  conferir('ajuda para escolher', /Ubuntu, Debian, Mint/.test(await texto('dialog')) && /assinatura digital/.test(await texto('dialog')) && /Versão 1\.7\.0 · 64 bits · 224 MB/.test(await texto('dialog')), await texto('dialog'));
+  await pagina.hover('dialog .ftl-download');
+  const cores = await pagina.$eval('dialog .ftl-download', (a) => [a, ...a.children].map((item) => getComputedStyle(item).color));
+  conferir('texto legível com o mouse em cima', cores.every((cor) => cor === 'rgb(255, 255, 255)'), cores.join());
+  await semEstouro('3-baixar', false);
+  await pagina.keyboard.press('Escape');
+  await pagina.waitForFunction(() => !document.querySelector('dialog'));
+  await pagina.click('.ftl-app-intro button.ftl-button');
+  await pagina.waitForSelector('dialog[open]');
+  await pagina.mouse.click(5, 5);
+  conferir('fecha com Esc e clicando fora', await pagina.waitForFunction(() => !document.querySelector('dialog')).then(() => true, () => false));
+
+  for (const [agente, esperado, telaInicial] of [['linux', 'Linux Seu sistema,Android,Windows', 'PC'], ['android', 'Android Seu sistema,Linux,Windows', 'Celular'], ['iphone', 'Android,Linux,Windows', 'Celular']]) {
+    await pagina.setUserAgent(AGENTES[agente]);
+    await abrir('/project/multi', 'Multi App');
+    await pagina.click('.ftl-app-intro button.ftl-button');
+    await pagina.waitForSelector('dialog[open]');
+    const inicial = await pagina.$eval('.ftl-screens-head [aria-pressed=true]', (b) => b.innerText);
+    conferir(`visitante ${agente}`, (await ordem()) === esperado && inicial === telaInicial, `${await ordem()} / ${inicial}`);
+  }
+
+  await abrir('/project/rpm', 'So Linux');
+  conferir('só PC: sem seletor', (await telas()) === 'logo.png' && !(await pagina.$('.ftl-screens-head .ftl-filters')) && (await texto('.ftl-app-info')).includes('ARM 64 bits'));
+  await abrir('/project/ruim', 'Link Ruim');
+  conferir('sem arquivo válido avisa', (await texto('.ftl-app-intro')).includes('O download ainda não está disponível.'));
+  await abrir('/sharexpress', 'ShareXpress');
+  conferir('página do ShareXpress continua igual', (await pagina.$$('.ftl-screens img')).length === 5 && (await texto('main')).includes('O APK está na loja.'));
+  await abrir('/rules', 'Envie seu app');
+  conferir('diretrizes falam dos formatos', /AppImage, DEB ou RPM/.test(await texto('main')));
+  await semEstouro('4-diretrizes');
+  conferir('sem erros de página', !errosDePagina.length, errosDePagina.join('\n'));
+};
+
+try {
+  await roteiro();
+} catch (error) {
+  total += 1;
+  console.log('FALHA  o roteiro parou:', error.stack.split('\n').filter((l) => !l.includes('node_modules')).slice(0, 5).join('\n'));
+  console.log('Página:', (await texto('body')).slice(0, 600));
+  await fotografar('0-parou');
+} finally {
+  console.log(`loja ${certos}/${total}`);
+  await navegador.close();
+  process.kill(-vite.pid);
+}
+process.exit(certos === total ? 0 : 1);

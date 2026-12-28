@@ -5,6 +5,7 @@ import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
 import { linkSeguro } from '../data/linkSeguro';
 import { listarPermissoes } from '../data/permissoes';
+import { downloadsDe, sistemasDe } from '../data/plataformas';
 
 // O portal novo grava listas; os apps antigos têm tudo em um texto só.
 const split = (text, separator) =>
@@ -14,6 +15,19 @@ const split = (text, separator) =>
 const ITEM = /,\s*(?=\p{Lu})/u;
 
 const size = (value) => value && `~${value} MiB`;
+
+// Um app só de Android tem a ficha de sempre; com PC, cada arquivo tem a própria versão
+const fichaDe = (app, downloads) =>
+  sistemasDe(app).some((sistema) => sistema !== 'android')
+    ? downloads.map(({ nome, dados }) => [nome, dados])
+    : [
+        ['Versão', app.versao],
+        ['Arquitetura', Array.isArray(app.arquiteturaSuportada) && app.arquiteturaSuportada.join(', ')],
+        ['Download', size(app.tamanhoDownload)],
+        ['Instalado', size(app.tamanhoInstalado)],
+      ];
+
+const telas = (urls, nome, onde = '') => (urls || []).map((src, index) => ({ src, alt: `Tela ${index + 1} do ${nome}${onde}` }));
 
 function Message({ title, children, ...props }) {
   return (
@@ -75,27 +89,24 @@ function ProjectDetails() {
     );
   }
 
+  const downloads = downloadsDe(app);
   return (
     <AppPage
       name={app.nome}
       logo={app.logoUrl || '/assets/img/logo.png'}
       summary={app.descricaoCurta}
-      downloadUrl={linkSeguro(app.apkUrl)}
+      sistemas={sistemasDe(app)}
+      downloads={downloads}
       repoUrl={linkSeguro(app.repoLink || app.repoUrl)}
       notice="O download ainda não está disponível."
-      screenshots={(app.screenshotsUrls || []).map((src, index) => ({
-        src,
-        alt: `Tela ${index + 1} do ${app.nome}`,
-      }))}
+      screenshots={telas(app.screenshotsUrls, app.nome)}
+      pcScreenshots={telas(app.telasPcUrls, app.nome, ' no computador')}
       features={split(app.funcionalidades, ITEM)}
       requirements={split(app.requisitos, /\n|,\s*(?=\p{Lu})/u)}
       permissions={listarPermissoes(app.permissoes)}
       changelog={split(app.changelog, '\n')}
       facts={[
-        ['Versão', app.versao],
-        ['Arquitetura', Array.isArray(app.arquiteturaSuportada) && app.arquiteturaSuportada.join(', ')],
-        ['Download', size(app.tamanhoDownload)],
-        ['Instalado', size(app.tamanhoInstalado)],
+        ...fichaDe(app, downloads),
         ['Licença', app.licenca],
       ]}
     />

@@ -71,7 +71,7 @@ export function StoreTeaser() {
     <section className="ftl-teaser" aria-labelledby="aplicativos">
       <div>
         <h2 id="aplicativos">Loja de aplicativos</h2>
-        <p>Área Salva, PDF Shield, ShareXpress e outros aplicativos Android do laboratório.</p>
+        <p>Área Salva, PDF Shield, ShareXpress e outros aplicativos de código aberto.</p>
         <Link className="ftl-button" to="/store">Abrir a loja</Link>
       </div>
       <Phones />

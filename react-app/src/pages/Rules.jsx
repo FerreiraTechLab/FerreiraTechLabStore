@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 const rules = [
   {
     title: 'Código aberto',
@@ -10,9 +8,19 @@ const rules = [
     ],
   },
   {
+    title: 'Arquivos',
+    items: [
+      'Android: APK, menor que 100 MB.',
+      'Linux: AppImage, DEB ou RPM, menores que 250 MB cada. Basta um deles.',
+      'Windows: EXE, menor que 250 MB.',
+      'O aplicativo pode ser de um sistema só ou de vários.',
+    ],
+  },
+  {
     title: 'Conteúdo da página',
     items: [
       'Uma descrição breve e uma longa, explicando o que o aplicativo faz e para quem.',
+      'Capturas de tela do celular, se tiver Android, e do computador, se tiver Linux ou Windows.',
       'Um changelog com as mudanças de cada versão.',
     ],
   },
@@ -65,10 +73,10 @@ function Rules() {
       <section className="ftl-section">
         <h2>Como enviar</h2>
         <p>
-          Entre no portal de desenvolvedores e informe o link do repositório, as descrições e as
-          capturas de tela. Ao enviar, você concorda com as diretrizes acima.
+          Crie sua conta no portal de desenvolvedores e mande os arquivos, o link do repositório, as
+          descrições e as capturas de tela. Ao enviar, você concorda com as diretrizes acima.
         </p>
-        <p>Ainda não tem acesso ao portal? <Link className="ftl-action" to="/contact#contato">Fale comigo</Link>.</p>
+        <p>O cadastro é aberto. O envio é liberado depois que você confirma o e-mail, e cada aplicativo passa por uma revisão antes de entrar na loja.</p>
         <div className="ftl-buttons">
           <a className="ftl-button" href="https://developer-ferreiratechlab.web.app/" target="_blank" rel="noopener noreferrer">
             Abrir o portal ↗

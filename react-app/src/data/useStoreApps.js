@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { collection, getDocsFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import { apps as localApps } from './projects';
-import { linkSeguro } from './linkSeguro';
+import { downloadsDe, sistemasDe } from './plataformas';
 
 const corrigirTexto = (texto) => texto?.replace(/\butilitario\b/gi, 'Utilitário');
 const chave = (nome) => (nome || '').toLowerCase().replace(/\s+/g, '');
@@ -25,10 +25,13 @@ function useStoreApps() {
               id: doc.id,
               name: corrigirTexto(data.nome),
               logo: data.logoUrl || local?.logo,
-              screenshot: data.screenshotsUrls?.[0] || local?.screenshot,
+              screenshot: data.screenshotsUrls?.[0] || local?.screenshot || data.telasPcUrls?.[0],
+              // Sem tela de celular, a capa é uma captura do computador, que é deitada
+              wide: !data.screenshotsUrls?.length && !local?.screenshot && data.telasPcUrls?.length > 0,
               category: corrigirTexto(data.categoria) || 'Outros',
               summary: corrigirTexto(data.descricaoCurta),
-              downloadUrl: linkSeguro(data.apkUrl),
+              sistemas: sistemasDe(data),
+              downloads: downloadsDe(data),
               to: `/project/${doc.id}`,
             };
           })

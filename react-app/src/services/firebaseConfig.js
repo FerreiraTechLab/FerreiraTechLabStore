@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 
 // Os valores vêm do arquivo .env (veja .env.example)
 const firebaseConfig = {
@@ -17,3 +17,6 @@ if (!isConfigured) {
 // Sem as chaves, getFirestore() lançaria um erro no import e derrubaria o site inteiro.
 // Com db nulo, só as páginas que consultam o Firestore mostram a mensagem de erro.
 export const db = isConfigured ? getFirestore(initializeApp(firebaseConfig)) : null;
+
+// Firebase simulado, usado só nos testes
+if (db && import.meta.env.VITE_EMULADOR) connectFirestoreEmulator(db, '127.0.0.1', 8080);
