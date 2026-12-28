@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Baixar from '../components/Baixar';
 import IconeSistema from '../components/IconeSistema';
 import Phones from '../components/Phones';
+import SeloVirusTotal from '../components/SeloVirusTotal';
 import Sistemas from '../components/Sistemas';
 import { SISTEMAS } from '../data/plataformas';
 import useStoreApps from '../data/useStoreApps';
@@ -21,6 +22,7 @@ function StoreCard({ app }) {
             <p>{app.category}</p>
           </div>
         </div>
+        <SeloVirusTotal verificado={app.verificado} />
         <p>{app.summary}</p>
         <Sistemas sistemas={app.sistemas} />
         {app.to ? (

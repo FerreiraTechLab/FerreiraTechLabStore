@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Baixar from './Baixar';
+import SeloVirusTotal from './SeloVirusTotal';
 import Sistemas from './Sistemas';
 import Telas from './Telas';
 
@@ -17,7 +18,7 @@ const List = ({ title, items }) =>
 
 // Página de um aplicativo. Só mostra os blocos que têm conteúdo.
 // facts: [rótulo, valor]; screenshots (celular) e pcScreenshots: { src, alt }; downloads: veja plataformas.js.
-function AppPage({ name, logo, summary, sistemas, downloads = [], repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
+function AppPage({ name, logo, summary, sistemas, downloads = [], verificado, repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
   const knownFacts = facts.filter(([, value]) => value);
 
   return (
@@ -27,6 +28,7 @@ function AppPage({ name, logo, summary, sistemas, downloads = [], repoUrl, notic
         <div>
           <p className="ftl-byline"><Link to="/store">← Loja</Link></p>
           <h1>{name}</h1>
+          <SeloVirusTotal verificado={verificado} detalhes />
           {summary && <p>{summary}</p>}
           <Sistemas sistemas={sistemas} />
           {(downloads.length > 0 || repoUrl) && (

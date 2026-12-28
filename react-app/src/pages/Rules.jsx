@@ -25,6 +25,13 @@ const rules = [
     ],
   },
   {
+    title: 'Revisão',
+    items: [
+      'Cada aplicativo passa por uma revisão antes de entrar na loja.',
+      'Durante a revisão, os arquivos podem ser enviados ao VirusTotal, que os compartilha com a comunidade de segurança.',
+    ],
+  },
+  {
     title: 'Monetização',
     items: [
       'O aplicativo pode exibir anúncios.',
