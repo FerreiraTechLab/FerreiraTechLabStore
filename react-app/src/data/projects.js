@@ -68,11 +68,4 @@ export const apps = [
     summary: 'Compartilha arquivos e textos entre dispositivos e sistemas diferentes.',
     to: '/sharexpress',
   },
-  {
-    id: 'torrentwave',
-    name: 'TorrentWave',
-    logo: '/assets/img/torrentwave/app-logo.png',
-    category: 'Em breve',
-    summary: 'Cliente torrent para dispositivos móveis.',
-  },
 ];
