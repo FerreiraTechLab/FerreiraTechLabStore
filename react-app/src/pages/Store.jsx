@@ -24,7 +24,7 @@ function StoreCard({ app }) {
             <p>{app.category}</p>
           </div>
         </div>
-        <SeloVirusTotal verificado={app.verificado} />
+        <SeloVirusTotal downloads={app.downloads} />
         <p>{app.summary}</p>
         <Sistemas sistemas={app.sistemas} />
         <Atualizacao atualizacao={app.atualizacao} />

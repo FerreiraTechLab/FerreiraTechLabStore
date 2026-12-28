@@ -6,7 +6,7 @@ import AppPage from '../components/AppPage';
 import { atualizacaoDe } from '../data/atualizacao';
 import { linkSeguro } from '../data/linkSeguro';
 import { listarPermissoes } from '../data/permissoes';
-import { downloadsDe, sistemasDe, virustotalDe } from '../data/plataformas';
+import { downloadsDe, sistemasDe } from '../data/plataformas';
 
 // O portal novo grava listas; os apps antigos têm tudo em um texto só.
 const split = (text, separator) =>
@@ -100,7 +100,6 @@ function ProjectDetails() {
       summary={app.descricaoCurta}
       sistemas={sistemasDe(app)}
       downloads={downloads}
-      verificado={virustotalDe(app)}
       repoUrl={linkSeguro(app.repoLink || app.repoUrl)}
       notice="O download ainda não está disponível."
       screenshots={telas(app.screenshotsUrls, app.nome)}

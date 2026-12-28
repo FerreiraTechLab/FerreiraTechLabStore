@@ -101,14 +101,21 @@ const roteiro = async () => {
   // Loja multiplataforma
   const pc = (formato, versao, tamanho, arquitetura = 'x86_64') => ({ url: `https://x.dev/app.${formato}`, versao, tamanho, arquitetura, sha256: 'a'.repeat(64) });
   const vt = (letra, acusaram = 0) => ({ sha256: letra.repeat(64), acusaram, total: 61, quando: 1766000000000 });
-  await gravar('multi', { ...comum, publicadoEm: ha(400), atualizadoEm: ha(3), virustotal: { apk: vt('b'), appimage: vt('a'), deb: vt('a'), exe: vt('a') }, nome: 'Multi App', versao: '1.8.0', tamanhoDownload: 31.52, arquiteturaSuportada: ['Todas'], sistemas: ['android', 'linux', 'windows'], apkUrl: 'https://x.dev/app.apk', screenshotsUrls: [img('sharexpress/captura1.png'), img('sharexpress/captura2.png')], telasPcUrls: [img('logo.png')], pc: { appimage: pc('appimage', '1.7.0', 224), deb: pc('deb', '1.7.1', 85.25), exe: pc('exe', '1.7', 90) } });
+  await gravar('multi', { ...comum, publicadoEm: ha(400), atualizadoEm: ha(3), virustotal: { apk: vt('b'), appimage: vt('a'), deb: vt('a'), exe: vt('a', 2) }, nome: 'Multi App', versao: '1.8.0', tamanhoDownload: 31.52, arquiteturaSuportada: ['Todas'], sistemas: ['android', 'linux', 'windows'], apkUrl: 'https://x.dev/app.apk', screenshotsUrls: [img('sharexpress/captura1.png'), img('sharexpress/captura2.png')], telasPcUrls: [img('logo.png')], pc: { appimage: pc('appimage', '1.7.0', 224), deb: pc('deb', '1.7.1', 85.25), exe: pc('exe', '1.7', 90) } });
   await gravar('rpm', { ...comum, publicadoEm: ha(65), atualizadoEm: ha(65), virustotal: { rpm: vt('a', 1) }, nome: 'So Linux', categoria: 'Jogos', versao: '3.2.1', tamanhoDownload: 12, sistemas: ['linux'], apkUrl: null, screenshotsUrls: [], telasPcUrls: [img('logo.png')], pc: { rpm: pc('rpm', '3.2.1', 12, 'arm64') } });
   await gravar('ruim', { ...comum, userNome: null, repoLink: 'https://golpe.dev/teste/projeto', nome: 'Link Ruim', versao: '1', sistemas: ['windows'], apkUrl: 'https://x.dev/escondido.apk', screenshotsUrls: [], telasPcUrls: [], pc: { exe: { ...pc('exe', '1', 1), url: 'javascript:alert(1)' } } });
-  await loja(4);
+  // Um arquivo limpo, um sem resultado e um com o resultado de outro arquivo
+  await gravar('parcial', { ...comum, nome: 'Parcial', versao: '1', sistemas: ['android', 'linux'], apkUrl: 'https://x.dev/p.apk', screenshotsUrls: [], telasPcUrls: [], pc: { deb: pc('deb', '1', 1), rpm: pc('rpm', '1', 1) }, virustotal: { apk: vt('b'), rpm: vt('c') } });
+  await gravar('limpo', { ...comum, nome: 'Limpo', versao: '1', sistemas: ['linux'], screenshotsUrls: [], telasPcUrls: [], pc: { deb: pc('deb', '1', 1), rpm: pc('rpm', '1', 1) }, virustotal: { deb: vt('a'), rpm: vt('a') } });
+  await loja(6);
   const multi = await noCartao('Multi App');
   conferir('cartão mostra os sistemas', multi.sistemas === 'Android,Linux,Windows' && multi.acao === 'Baixar', JSON.stringify(multi));
-  const comSelo = () => pagina.$$eval('.ftl-store-card', (itens) => itens.filter((c) => c.querySelector('.ftl-verified')).map((c) => [...c.querySelectorAll('.ftl-store-name h3, .ftl-verified, .ftl-verified + p')].map((i) => i.innerText.trim()).join('|')).join());
-  conferir('selo só com todos os arquivos limpos, entre o nome e a descrição', (await comSelo()) === 'Multi App|Verificado pelo VirusTotal|Uma frase sobre o aplicativo', await comSelo());
+  const comSelo = () => pagina.$$eval('.ftl-store-card', (itens) => itens.filter((c) => c.querySelector('.ftl-verified')).map((c) => [...c.querySelectorAll('.ftl-store-name h3, .ftl-seal, .ftl-verified + p')].map((i) => i.innerText.trim()).join('|')).sort().join('\n'));
+  conferir('selo de cada arquivo, entre o nome e a descrição', (await comSelo()) === [
+    'Limpo|Verificado pelo VirusTotal|Uma frase sobre o aplicativo',
+    'Multi App|Verificado pelo VirusTotal: APK, AppImage, DEB|EXE: 2 de 61 antivírus acusaram|Uma frase sobre o aplicativo',
+    'Parcial|Verificado pelo VirusTotal: APK|Uma frase sobre o aplicativo',
+    'So Linux|RPM: 1 de 61 antivírus acusou|Uma frase sobre o aplicativo'].join('\n'), await comSelo());
   conferir('cartão mostra o dev e a atualização', multi.texto.replace(/\s*\n\s*/g, '|').startsWith('Multi App|por Dev de Teste|Utilitários|Verificado') && multi.texto.includes('Atualizado há 3 dias'), multi.texto);
   const soLinux = await noCartao('So Linux');
   conferir('app que nunca mudou diz "Publicado"', soLinux.texto.includes('Publicado há 2 meses'), soLinux.texto);
@@ -122,14 +129,14 @@ const roteiro = async () => {
 
   // Filtros
   await clicar('Linux', '.ftl-filters');
-  conferir('filtra por sistema', (await cartoes()) === 'Multi App,So Linux', await cartoes());
+  conferir('filtra por sistema', (await cartoes()) === 'Limpo,Multi App,Parcial,So Linux', await cartoes());
   await clicar('Jogos', '.ftl-filters');
   conferir('soma os dois filtros', (await cartoes()) === 'So Linux', await cartoes());
   await clicar('Android', '.ftl-filters');
   conferir('avisa quando nada combina', (await cartoes()) === '' && (await texto('main')).includes('Nenhum aplicativo com esses filtros.'));
   await clicar('Todos os sistemas', '.ftl-filters');
   await clicar('Todos', '.ftl-filters');
-  conferir('volta a mostrar tudo', (await cartoes()).split(',').length === 4);
+  conferir('volta a mostrar tudo', (await cartoes()).split(',').length === 6);
 
   // Página do aplicativo e capturas
   await abrir('/project/multi', 'Multi App');
@@ -137,8 +144,18 @@ const roteiro = async () => {
   conferir('página mostra o dev e o dono do código', autoria === 'por Dev de Testecódigo de teste\u00a0↗ https://github.com/teste', autoria);
   const atualizado = await texto('.ftl-app-intro .ftl-updated');
   conferir('página mostra há quanto tempo e a data', /^Atualizado há 3 dias, em \d+ de \S+ de \d{4}$/.test(atualizado), atualizado);
-  const selo = await texto('.ftl-app-intro .ftl-verified');
-  conferir('página mostra a data e os relatórios', selo.includes('Nenhum antivírus acusou na análise de 17 de dezembro de 2025. Relatório: APK ↗, AppImage ↗, DEB ↗, EXE ↗') && (await pagina.$eval('.ftl-verified a', (a) => a.href)) === `https://www.virustotal.com/gui/file/${'b'.repeat(64)}`, selo);
+  conferir('relatórios fechados no começo, com os selos à vista', (await pagina.$$eval('.ftl-app-intro .ftl-verified > .ftl-seal', (i) => i.map((s) => s.innerText).join('|'))) === 'Verificado pelo VirusTotal: APK, AppImage, DEB|EXE: 2 de 61 antivírus acusaram' && !(await pagina.$('.ftl-verified details[open]')));
+  const linhas = async () => {
+    await pagina.click('.ftl-verified details:not([open]) summary').catch(() => {});
+    return pagina.$$eval('.ftl-app-intro .ftl-verified li', (itens) => itens.map((li) => {
+    const link = li.querySelector('a');
+    link?.querySelector('.visually-hidden')?.remove();
+    return `${li.querySelector('.ftl-seal').classList[1]} ${li.innerText.replace(/\s+/g, ' ').trim()} ${link ? /^https:\/\/www\.virustotal\.com\/gui\/file\/(\w{4})\w{60}$/.exec(link.href)?.[1] : ''}`;
+    }).join('|'));
+  };
+  const limpo = (nome, letra) => `is-limpo ${nome} Nenhum de 61 antivírus acusou, em 17/12/2025. Relatório ↗ ${letra.repeat(4)}`;
+  const linhasMulti = await linhas();
+  conferir('página mostra o resultado e o relatório de cada arquivo', linhasMulti === `${limpo('APK', 'b')}|${limpo('AppImage', 'a')}|${limpo('DEB', 'a')}|is-acusado EXE 2 de 61 antivírus acusaram, em 17/12/2025. Relatório ↗ aaaa`, linhasMulti);
   conferir('selo entre o nome e a descrição', await pagina.evaluate(() => { const s = document.querySelector('.ftl-app-intro .ftl-verified'); return s.previousElementSibling.matches('.ftl-developer') && s.nextElementSibling.innerText === 'Uma frase sobre o aplicativo'; }));
   const telas = () => pagina.$$eval('.ftl-screens img', (itens) => itens.map((item) => item.src.split('/').pop()).join());
   conferir('no computador começa pelas telas do PC', (await telas()) === 'logo.png', await telas());
@@ -202,10 +219,12 @@ const roteiro = async () => {
   conferir('Windows vem primeiro no Windows', (await ordem()) === 'Windows Seu sistema,Android,Linux', await ordem());
   const links = await pagina.$$eval('dialog a', (itens) => itens.map((item) => item.href.split('/').pop()).join());
   conferir('todos os arquivos na janela', links === 'app.exe,app.apk,app.appimage,app.deb', links);
+  const naJanela = await pagina.$$eval('dialog .ftl-scan', (itens) => itens.map((i) => `${i.parentElement.querySelector('strong').innerText} ${i.innerText}`).join('|'));
+  conferir('resultado junto de cada arquivo na janela', naJanela === 'EXE VirusTotal: 2 de 61 antivírus acusaram|APK VirusTotal: Nenhum de 61 antivírus acusou|AppImage VirusTotal: Nenhum de 61 antivírus acusou|DEB VirusTotal: Nenhum de 61 antivírus acusou', naJanela);
   conferir('ajuda para escolher', /Ubuntu, Debian, Mint/.test(await texto('dialog')) && /assinatura digital/.test(await texto('dialog')) && /Versão 1\.7\.0 · 64 bits · 224 MB/.test(await texto('dialog')), await texto('dialog'));
   await pagina.hover('dialog .ftl-download');
-  const cores = await pagina.$eval('dialog .ftl-download', (a) => [a, ...a.children].map((item) => getComputedStyle(item).color));
-  conferir('texto legível com o mouse em cima', cores.every((cor) => cor === 'rgb(255, 255, 255)'), cores.join());
+  const cores = await pagina.$eval('dialog .ftl-download', (a) => [a, ...a.children].map((item) => `${getComputedStyle(item).color}${item.matches('.is-acusado') ? getComputedStyle(item).backgroundColor : ''}`));
+  conferir('texto legível com o mouse em cima', cores.every((cor) => cor === 'rgb(255, 255, 255)' || cor === 'rgb(77, 53, 0)rgb(255, 223, 133)'), cores.join());
   await semEstouro('3-baixar', false);
   await pagina.keyboard.press('Escape');
   await pagina.waitForFunction(() => !document.querySelector('dialog'));
@@ -226,7 +245,9 @@ const roteiro = async () => {
 
   await abrir('/project/rpm', 'So Linux');
   conferir('só PC: sem seletor', (await telas()) === 'logo.png' && !(await pagina.$('.ftl-screens-head .ftl-filters')) && (await texto('.ftl-app-info')).includes('ARM 64 bits'));
-  conferir('com um antivírus acusando não há selo', !(await pagina.$('.ftl-verified')));
+  conferir('com um antivírus acusando mostra o alerta e o relatório', (await linhas()) === 'is-acusado RPM 1 de 61 antivírus acusou, em 17/12/2025. Relatório ↗ aaaa', await linhas());
+  await abrir('/project/parcial', 'Parcial');
+  conferir('sem resultado, ou com o de outro arquivo, diz que falta', (await linhas()) === 'is-limpo APK Nenhum de 61 antivírus acusou, em 17/12/2025. Relatório ↗ bbbb|is-pendente DEB Ainda sem análise. |is-pendente RPM Ainda sem análise. ', await linhas());
   // Resultado de um arquivo que não é o que está na loja
   await gravar('trocado', { ...comum, nome: 'Trocado', versao: '1', sistemas: ['linux'], screenshotsUrls: [], telasPcUrls: [], pc: { deb: pc('deb', '1', 1) }, virustotal: { deb: vt('c') } });
   await abrir('/project/trocado', 'Trocado');

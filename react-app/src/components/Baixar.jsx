@@ -37,6 +37,7 @@ function Escolha({ nome, downloads, fechar }) {
                   <a className="ftl-download" href={item.url} target="_blank" rel="noopener noreferrer" onClick={fechar}>
                     <strong>{item.nome}</strong>
                     <span>{item.dados}</span>
+                    {item.analise && <span className={`ftl-scan is-${item.analise.estado}`}>VirusTotal: {item.analise.texto}</span>}
                     <span>{item.ajuda}</span>
                   </a>
                 </li>

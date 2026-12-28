@@ -18,6 +18,18 @@ export const sistemasDe = (app) => (app.sistemas?.length ? app.sistemas : ['andr
 
 const megas = (valor) => Number(valor) > 0 && `${Math.max(Number(valor), 0.1).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`;
 
+// Resultado do VirusTotal gravado pelo painel para um arquivo.
+// Devolve null se não houver, ou se for de outro arquivo que não o da loja.
+function analiseDe({ sha256, acusaram, total, quando } = {}, doArquivo) {
+  if (!/^[0-9a-f]{64}$/.test(sha256) || !(acusaram >= 0) || !(total > 0) || (doArquivo && doArquivo !== sha256)) return null;
+  return {
+    estado: acusaram ? 'acusado' : 'limpo',
+    texto: acusaram ? `${acusaram} de ${total} antivírus ${acusaram === 1 ? 'acusou' : 'acusaram'}` : `Nenhum de ${total} antivírus acusou`,
+    quando,
+    link: `https://www.virustotal.com/gui/file/${sha256}`,
+  };
+}
+
 // Os arquivos que dá para baixar, na ordem de FORMATOS
 export function downloadsDe(app) {
   const apk = { url: app.apkUrl, versao: app.versao, tamanho: app.tamanhoDownload };
@@ -28,25 +40,11 @@ export function downloadsDe(app) {
         ...info,
         formato,
         url: linkSeguro(url),
+        analise: analiseDe(app.virustotal?.[formato], app.pc?.[formato]?.sha256),
         dados: [versao && `Versão ${versao}`, ARQUITETURAS[arquitetura], megas(tamanho)].filter(Boolean).join(' · '),
       };
     })
     .filter(({ url, sistema }) => url && sistemasDe(app).includes(sistema));
-}
-
-// Resultados do VirusTotal gravados pelo painel na publicação. Devolve null, e a loja não mostra o selo,
-// se faltar o de algum arquivo, se algum antivírus acusou ou se o resultado for de outro arquivo.
-export function virustotalDe(app) {
-  const downloads = downloadsDe(app);
-  const relatorios = downloads.map(({ formato, nome }) => ({ nome, ...app.virustotal?.[formato], doArquivo: app.pc?.[formato]?.sha256 }));
-  const limpo = ({ sha256, acusaram, total, doArquivo }) =>
-    /^[0-9a-f]{64}$/.test(sha256) && acusaram === 0 && total > 0 && (!doArquivo || doArquivo === sha256);
-  if (!relatorios.length || !relatorios.every(limpo)) return null;
-  return {
-    // Com vários arquivos vale a análise mais antiga
-    quando: Math.min(...relatorios.map(({ quando }) => quando || 0)),
-    relatorios: relatorios.map(({ nome, sha256 }) => ({ nome, link: `https://www.virustotal.com/gui/file/${sha256}` })),
-  };
 }
 
 // O sistema de quem está visitando, ou undefined se a loja não tiver nada para ele (iPhone, Mac…)

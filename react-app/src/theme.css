@@ -674,18 +674,37 @@ body {
   font-size: 1rem;
 }
 
-.ftl-verified p:first-child {
+.ftl-verified {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ftl-seal {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin: 0;
   padding: 0.15rem 0.65rem 0.15rem 0.45rem;
-  background: #bfe6cd;
-  color: #12492d;
+  background: #e4e4df;
+  color: var(--ftl-ink);
   font: 700 1.05rem/1.6 var(--ftl-mono);
 }
 
-.ftl-verified svg {
+.ftl-seal.is-limpo {
+  background: #bfe6cd;
+  color: #12492d;
+}
+
+.ftl-seal.is-acusado {
+  background: #ffdf85;
+  color: #4d3500;
+}
+
+.ftl-seal.is-pendente {
+  padding-left: 0.65rem;
+}
+
+.ftl-seal svg {
   flex: none;
   width: 1.3rem;
   height: 1.3rem;
@@ -695,9 +714,51 @@ body {
   margin-top: 1rem;
 }
 
-.ftl-intro .ftl-verified p + p {
-  margin-top: 0.4rem;
+.ftl-intro .ftl-verified p {
+  margin: 0;
   font-size: 1rem;
+}
+
+.ftl-verified details {
+  flex-basis: 100%;
+}
+
+.ftl-verified summary {
+  width: fit-content;
+  padding: 0.3rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.ftl-verified summary:focus-visible {
+  outline: 3px solid var(--ftl-ink);
+  outline-offset: 3px;
+}
+
+.ftl-verified ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ftl-verified li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0 0.8rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .ftl-verified li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
 }
 
 /* Escolha da plataforma ao baixar */
@@ -764,7 +825,7 @@ body {
 }
 
 .ftl-download strong {
-  grid-row: span 2;
+  grid-row: span 3;
   align-self: center;
   color: var(--ftl-orange-dark);
   font: 700 1.2rem var(--ftl-mono);
@@ -772,6 +833,14 @@ body {
 
 .ftl-download span:last-child {
   color: var(--ftl-muted);
+}
+
+.ftl-download .ftl-scan.is-acusado {
+  justify-self: start;
+  padding: 0 0.4rem;
+  background: #ffdf85;
+  color: #4d3500;
+  font-weight: 700;
 }
 
 .ftl-download:hover,

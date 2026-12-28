@@ -20,7 +20,7 @@ const List = ({ title, items }) =>
 
 // Página de um aplicativo. Só mostra os blocos que têm conteúdo.
 // facts: [rótulo, valor]; screenshots (celular) e pcScreenshots: { src, alt }; downloads: veja plataformas.js.
-function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downloads = [], verificado, repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
+function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downloads = [], repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
   const dono = donoDoCodigo(repoUrl);
   const knownFacts = facts.filter(([, value]) => value);
 
@@ -37,7 +37,7 @@ function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downlo
               {dono && <span>código de <a href={dono.link} target="_blank" rel="noopener noreferrer">{dono.usuario}&nbsp;↗</a></span>}
             </p>
           )}
-          <SeloVirusTotal verificado={verificado} detalhes />
+          <SeloVirusTotal downloads={downloads} detalhes />
           {summary && <p>{summary}</p>}
           <Sistemas sistemas={sistemas} />
           <Atualizacao atualizacao={atualizacao} completa />
