@@ -3,6 +3,7 @@ import { collection, getDocsFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import { apps as localApps } from './projects';
 import { atualizacaoDe } from './atualizacao';
+import { descontinuados } from './descontinuados';
 import { downloadsDe, sistemasDe } from './plataformas';
 
 const corrigirTexto = (texto) => texto?.replace(/\butilitario\b/gi, 'Utilitário');
@@ -34,7 +35,8 @@ function useStoreApps() {
               category: corrigirTexto(data.categoria) || 'Outros',
               summary: corrigirTexto(data.descricaoCurta),
               sistemas: sistemasDe(data),
-              downloads: downloadsDe(data),
+              downloads: descontinuados[doc.id] ? [] : downloadsDe(data),
+              substituto: descontinuados[doc.id],
               to: `/project/${doc.id}`,
             };
           })

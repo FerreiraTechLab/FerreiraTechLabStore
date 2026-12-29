@@ -4,6 +4,7 @@ import { doc, getDocFromServer } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import AppPage from '../components/AppPage';
 import { atualizacaoDe } from '../data/atualizacao';
+import { descontinuados } from '../data/descontinuados';
 import { linkSeguro } from '../data/linkSeguro';
 import { listarPermissoes } from '../data/permissoes';
 import { downloadsDe, sistemasDe } from '../data/plataformas';
@@ -90,7 +91,8 @@ function ProjectDetails() {
     );
   }
 
-  const downloads = downloadsDe(app);
+  const substituto = descontinuados[appId];
+  const downloads = substituto ? [] : downloadsDe(app);
   return (
     <AppPage
       name={app.nome}
@@ -100,6 +102,7 @@ function ProjectDetails() {
       summary={app.descricaoCurta}
       sistemas={sistemasDe(app)}
       downloads={downloads}
+      substituto={substituto}
       repoUrl={linkSeguro(app.repoLink || app.repoUrl)}
       notice="O download ainda não está disponível."
       screenshots={telas(app.screenshotsUrls, app.nome)}

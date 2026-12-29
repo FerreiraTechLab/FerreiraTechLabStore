@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { donoDoCodigo } from '../data/linkSeguro';
 import Atualizacao from './Atualizacao';
 import Baixar from './Baixar';
+import Selo from './Selo';
 import SeloVirusTotal from './SeloVirusTotal';
 import Sistemas from './Sistemas';
 import Suspensos from './Suspensos';
@@ -20,8 +21,8 @@ const List = ({ title, items }) =>
   );
 
 // Página de um aplicativo. Só mostra os blocos que têm conteúdo.
-// facts: [rótulo, valor]; screenshots (celular) e pcScreenshots: { src, alt }; downloads: veja plataformas.js.
-function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downloads = [], repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
+// facts: [rótulo, valor]; screenshots (celular) e pcScreenshots: { src, alt }; downloads: veja plataformas.js; substituto: descontinuados.js.
+function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downloads = [], substituto, repoUrl, notice, screenshots, pcScreenshots, features, requirements, permissions, changelog, facts = [] }) {
   const dono = donoDoCodigo(repoUrl);
   const knownFacts = facts.filter(([, value]) => value);
 
@@ -38,20 +39,29 @@ function AppPage({ name, developer, atualizacao, logo, summary, sistemas, downlo
               {dono && <span>código de <a href={dono.link} target="_blank" rel="noopener noreferrer">{dono.usuario}&nbsp;↗</a></span>}
             </p>
           )}
+          {substituto && (
+            <div className="ftl-suspended">
+              <div>
+                <Selo estado="descontinuado">Descontinuado</Selo>
+                <p>Este aplicativo não recebe mais atualizações. O que ele fazia agora faz parte do {substituto.nome}.</p>
+              </div>
+            </div>
+          )}
           <SeloVirusTotal downloads={downloads} detalhes />
           <Suspensos downloads={downloads} motivos />
           {summary && <p>{summary}</p>}
           <Sistemas sistemas={sistemas} />
           <Atualizacao atualizacao={atualizacao} completa />
-          {(downloads.length > 0 || repoUrl) && (
+          {(downloads.length > 0 || substituto || repoUrl) && (
             <div className="ftl-buttons">
               <Baixar nome={name} downloads={downloads} />
+              {substituto && <Link className="ftl-button" to={substituto.to}>Ver o {substituto.nome}</Link>}
               {repoUrl && (
                 <a className="ftl-button ftl-button-quiet" href={repoUrl} target="_blank" rel="noopener noreferrer">Ver código ↗</a>
               )}
             </div>
           )}
-          {!downloads.length && notice && <p className="ftl-notice">{notice}</p>}
+          {!downloads.length && !substituto && notice && <p className="ftl-notice">{notice}</p>}
         </div>
       </header>
 

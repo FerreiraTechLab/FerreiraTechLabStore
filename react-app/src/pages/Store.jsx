@@ -4,6 +4,7 @@ import Atualizacao from '../components/Atualizacao';
 import Baixar from '../components/Baixar';
 import IconeSistema from '../components/IconeSistema';
 import Phones from '../components/Phones';
+import Selo from '../components/Selo';
 import SeloVirusTotal from '../components/SeloVirusTotal';
 import Sistemas from '../components/Sistemas';
 import Suspensos from '../components/Suspensos';
@@ -25,6 +26,7 @@ function StoreCard({ app }) {
             <p>{app.category}</p>
           </div>
         </div>
+        {app.substituto && <div><Selo estado="descontinuado">Descontinuado</Selo></div>}
         <SeloVirusTotal downloads={app.downloads} />
         <Suspensos downloads={app.downloads} />
         <p>{app.summary}</p>
@@ -33,6 +35,7 @@ function StoreCard({ app }) {
         {app.to ? (
           <div className="ftl-buttons">
             <Baixar nome={app.name} downloads={app.downloads} />
+            {app.substituto && <Link className="ftl-button" to={app.substituto.to}>Ver o {app.substituto.nome}</Link>}
             <Link className="ftl-button ftl-button-quiet" to={app.to}>
               Detalhes<span className="visually-hidden">: {app.name}</span>
             </Link>

@@ -271,6 +271,18 @@ const roteiro = async () => {
   await gravar('trocado', { ...comum, nome: 'Trocado', versao: '1', sistemas: ['linux'], screenshotsUrls: [], telasPcUrls: [], pc: { deb: pc('deb', '1', 1) }, virustotal: { deb: vt('c') } });
   await abrir('/project/trocado', 'Trocado');
   conferir('resultado de outro arquivo não vale', !(await pagina.$('.ftl-verified')));
+  // App descontinuado: os ids são os da loja de verdade (descontinuados.js)
+  await gravar('qC93lClEoFW4IfltrnDk', { ...comum, nome: 'Área Salva', versao: '2.1', apkUrl: 'https://x.dev/area.apk', logoUrl: img('areasalva/app-logo.png'), screenshotsUrls: [img('areasalva/captura1.png')], virustotal: { apk: vt('b') } });
+  await gravar('sk34vP892JYEcwfxye0W', { ...comum, nome: 'PDF Shield', versao: '1.6.0', apkUrl: 'https://x.dev/shield.apk', screenshotsUrls: [] });
+  await loja(11);
+  const parou = await noCartao('Área Salva');
+  conferir('descontinuado: cartão leva ao substituto', parou.acao.startsWith('Ver o PDF Shield') && parou.link.endsWith('/project/sk34vP892JYEcwfxye0W') && (await selosDe('Área Salva')) === 'Descontinuado', JSON.stringify(parou));
+  await semEstouro('8-loja-descontinuado');
+  await abrir('/project/qC93lClEoFW4IfltrnDk', 'Área Salva');
+  conferir('descontinuado: página explica e não tem download', (await texto('.ftl-app-intro')).includes('agora faz parte do PDF Shield') && !(await texto('.ftl-app-intro')).includes('ainda não está disponível') && !(await pagina.content()).includes('area.apk'), await texto('.ftl-app-intro'));
+  await semEstouro('9-descontinuado');
+  await pagina.click('.ftl-app-intro .ftl-buttons .ftl-button');
+  conferir('descontinuado: o botão abre o substituto', await pagina.waitForFunction(() => document.querySelector('h1')?.textContent === 'PDF Shield').then(() => true, () => false));
   await abrir('/project/ruim', 'Link Ruim');
   conferir('sem dados não mostra autoria nem data', !(await pagina.$('.ftl-developer, .ftl-updated')));
   conferir('sem arquivo válido avisa', (await texto('.ftl-app-intro')).includes('O download ainda não está disponível.'));
