@@ -1,5 +1,5 @@
-// Telas reais dos aplicativos, cortadas embaixo pela borda da faixa.
-const SCREENS = ['areasalva/captura1.png', 'sharexpress/captura1.png', 'pdfshield/captura1.jpg'];
+// Telas reais dos aplicativos: a primeira é a do computador, as outras são de celular.
+const SCREENS = ['loja/torrentwave-pc.webp', 'loja/pdfshield-cofre.webp', 'loja/torrentwave-baixando.webp'];
 
 function Phones() {
   return (

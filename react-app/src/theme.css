@@ -205,24 +205,35 @@ body {
   6% { transform: translateY(-5px); }
 }
 
-/* Telas de celular */
+/* Telas dos aplicativos: janela do computador atrás, celulares na frente.
+   Tudo em proporção à faixa, para a composição ser a mesma em qualquer largura. */
 .ftl-phones {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  position: relative;
   align-self: end;
-  height: 300px;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 5 / 3;
+  justify-self: center;
   overflow: hidden;
 }
 
 .ftl-phones img {
-  width: 100%;
+  position: absolute;
+  width: 26%;
   border: 5px solid var(--ftl-ink);
   border-radius: 20px;
 }
 
-.ftl-phones img:nth-child(1) { margin-top: 56px; }
-.ftl-phones img:nth-child(3) { margin-top: 96px; }
+.ftl-phones img:nth-child(1) {
+  top: 0;
+  left: 9%;
+  width: 76%;
+  border-top-width: 14px;
+  border-radius: 10px;
+}
+
+.ftl-phones img:nth-child(2) { top: 47%; left: 0; }
+.ftl-phones img:nth-child(3) { top: 33%; right: 0; }
 
 .ftl-intro-phones,
 .ftl-teaser {
@@ -1336,8 +1347,14 @@ html:has(.ftl-gallery[open]) {
     padding-bottom: 0;
   }
 
-  .ftl-phones {
-    height: 230px;
+  .ftl-phones img {
+    border-width: 4px;
+    border-radius: 14px;
+  }
+
+  .ftl-phones img:nth-child(1) {
+    border-top-width: 10px;
+    border-radius: 8px;
   }
 
   .ftl-about,
